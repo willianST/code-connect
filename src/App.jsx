@@ -1,7 +1,12 @@
 import "./App.css";
+import Sidebar from "./components/Sidebar";
 
 function App() {
-  return <>Inicio</>;
+  return (
+    <>
+      <Sidebar />
+    </>
+  );
 }
 
 export default App;
