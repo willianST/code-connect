@@ -1,45 +1,16 @@
-import logo from "../../assets/logo.png";
-import { IconAccount } from "../Icons/IconAccount";
-import { IconFeed } from "../Icons/IconFeed";
-import { IconInfo } from "../Icons/IconInfo";
-import { IconLogin } from "../Icons/IconLogin";
+import styles from "./Sidebar.module.css";
+import BtnPublish from "./BtnPublish";
+import Logo from "./Logo";
+import NavLinks from "./NavLinks";
 
 const Sidebar = () => {
   return (
-    <aside>
-      <div>
-        <img src={logo} alt="Logo Code Connect" />
-        <button>Publicar</button>
+    <aside className={styles.sidebar}>
+      <div className={styles.topContainer}>
+        <Logo />
+        <BtnPublish />
       </div>
-
-      <nav>
-        <ul>
-          <li>
-            <a href="#">
-              <IconFeed />
-              <span>Feed</span>
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <IconAccount />
-              <span>Perfil</span>
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <IconInfo />
-              <span>Sobre nós</span>
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <IconLogin />
-              <span>Sair</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
+      <NavLinks />
     </aside>
   );
 };
