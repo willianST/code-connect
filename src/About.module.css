@@ -1,0 +1,11 @@
+/* DESKTOP */
+@media (min-width: 1024px) {
+  .container {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+  }
+
+  .wrapper {
+    padding: 20px 20px 0 28px;
+  }
+}
