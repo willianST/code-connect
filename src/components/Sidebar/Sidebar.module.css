@@ -84,7 +84,7 @@
   .sidebar {
     background-color: var(--dark-gray);
     width: 180px;
-    height: 100vh;
+    height: 100%;
   }
 
   .topContainer {
