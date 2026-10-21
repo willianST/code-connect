@@ -1,0 +1,20 @@
+.hero {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  margin-top: 48px;
+}
+
+/* TABLET */
+@media (min-width: 648px) {
+  .hero {
+    object-position: 0 26%;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+  .hero {
+    margin-top: 0;
+  }
+}
