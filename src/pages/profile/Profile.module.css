@@ -9,55 +9,6 @@
   padding-top: 48px;
 }
 
-.userImg {
-  width: 160px;
-}
-
-.userAccount {
-  padding: 0 16px;
-}
-
-.follow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 32px;
-  padding-top: 33px;
-}
-
-.follow h3 {
-  color: var(--medium-gray);
-}
-
-.followText {
-  padding-top: 0;
-}
-
-.userBibliography .userName {
-  color: var(--highlight-green);
-  text-align: start;
-}
-
-.userBibliography p {
-  color: var(--medium-gray);
-}
-
-.userText {
-  padding-top: 16px;
-}
-
-.projects {
-  display: flex;
-  padding-top: 16px;
-  gap: 10px;
-}
-
-hr {
-  border: none;
-  height: 2px;
-  background-color: var(--gray);
-}
-
 .tabs {
   display: flex;
   flex-direction: column;
@@ -71,10 +22,13 @@ hr {
   border: none;
   cursor: pointer;
   color: var(--medium-gray);
+  font-size: 22px;
+  line-height: 150%;
 }
 
 .tab:hover,
 .tab.active {
   color: var(--highlight-green);
   text-decoration: underline;
+  font-weight: 600;
 }

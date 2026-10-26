@@ -1,0 +1,51 @@
+.userAccount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.userImg {
+  width: 160px;
+}
+
+.follow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding-top: 33px;
+}
+
+.follow h3 {
+  color: var(--medium-gray);
+}
+
+.followText {
+  padding-top: 0;
+}
+
+.userBibliography .userName {
+  color: var(--highlight-green);
+  text-align: start;
+}
+
+.userBibliography p {
+  color: var(--medium-gray);
+}
+
+.userText {
+  padding-top: 16px;
+}
+
+.projects {
+  display: flex;
+  padding-top: 16px;
+  gap: 10px;
+}
+
+hr {
+  border: none;
+  height: 2px;
+  background-color: var(--gray);
+}
