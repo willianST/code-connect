@@ -1,0 +1,60 @@
+.cardContainer {
+  padding-top: 32px;
+  width: 100%;
+}
+
+.cardImg {
+  background-color: var(--medium-gray);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.cardImg img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cardContent {
+  background-color: var(--dark-gray);
+  padding: 24px;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+}
+
+.cardActions {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.actionBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--medium-gray);
+  gap: 5px;
+}
+
+.cardAuthor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.authorImg {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}

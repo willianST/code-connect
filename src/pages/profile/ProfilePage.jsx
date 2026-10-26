@@ -1,12 +1,10 @@
 import styles from "./Profile.module.css";
-import { IconCode } from "../../components/Icons/IconCode";
-import { IconShare } from "../../components/Icons/IconShare";
-import { IconComment } from "../../components/Icons/IconComment";
 import userImg from "../../assets/userImg.png";
-import card1 from "../../assets/cardImg1.png";
 import Sidebar from "../../components/Sidebar";
 import Typography from "../../components/Typography";
 import BtnPublish from "../../components/Sidebar/BtnPublish";
+import CardList from "../../components/CardList";
+import { USER_PROJECTS } from "../../data/projects";
 
 function ProfilePage() {
   return (
@@ -50,42 +48,7 @@ function ProfilePage() {
           </nav>
         </section>
 
-        <section className={styles.cardContainer}>
-          <header className={styles.cardImg}>
-            <img src={card1} alt="Imagem do projeto" />
-          </header>
-
-          <main className={styles.cardContent}>
-            <Typography variant="h3">Titulo do post em duas linhas</Typography>
-            <Typography>
-              At vero eos et accusamus et iusto odio dignissimos ducimus qui
-              blanditiis praesentium voluptatum deleniti atque corrupti quos
-              dolores et quas molestias excepturi sint.
-            </Typography>
-
-            <footer className={styles.cardFooter}>
-              <div className={styles.cardActions}>
-                <button className={styles.actionBtn}>
-                  <IconCode />
-                  <span>12</span>
-                </button>
-                <button className={styles.actionBtn}>
-                  <IconShare />
-                  <span>12</span>
-                </button>
-                <button className={styles.actionBtn}>
-                  <IconComment />
-                  <span>12</span>
-                </button>
-              </div>
-
-              <div className={styles.cardAuthor}>
-                <img src={userImg} alt="" className={styles.authorImg} />
-                <Typography>@julio</Typography>
-              </div>
-            </footer>
-          </main>
-        </section>
+        <CardList projects={USER_PROJECTS} />
       </main>
     </div>
   );
