@@ -1,9 +1,9 @@
 import styled from "./About.module.css";
-import programmer from "./assets/programmer.png";
-import footerLogo from "./assets/footer-logo.png";
-import Sidebar from "./components/Sidebar";
-import Hero from "./components/Hero";
-import Typography from "./components/Typography";
+import programmer from "../../assets/programmer.png";
+import footerLogo from "../../assets/footer-logo.png";
+import Sidebar from "../../components/Sidebar";
+import Hero from "../../components/Hero";
+import Typography from "../../components/Typography";
 
 function AboutPage() {
   return (

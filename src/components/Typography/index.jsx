@@ -1,6 +1,12 @@
 import styles from "./Typography.module.css";
 
-const Typography = ({ children, className = "", variant = "p", ...props }) => {
+const Typography = ({
+  children,
+  className = "",
+  variant = "p",
+  color,
+  ...props
+}) => {
   let Tag;
   switch (variant) {
     case "h1":
@@ -16,8 +22,15 @@ const Typography = ({ children, className = "", variant = "p", ...props }) => {
   const variantClass = styles[variant] || "";
   const combinedClass = `${variantClass} ${className}`.trim();
 
+  const getColor = () => {
+    const style = {};
+    const colorValue = color ? `var(${color})` : "var(--offwhite)";
+    style["--typography-color"] = colorValue;
+    return style;
+  };
+
   return (
-    <Tag className={combinedClass} {...props}>
+    <Tag className={combinedClass} style={getColor()} {...props}>
       {children}
     </Tag>
   );
