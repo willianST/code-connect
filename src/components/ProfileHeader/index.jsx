@@ -1,6 +1,6 @@
-import BtnPublish from "../Sidebar/BtnPublish";
-import Typography from "../Typography";
 import styles from "./Profile.module.css";
+import Button from "../Button";
+import Typography from "../Typography";
 
 const ProfileHeader = ({ user }) => {
   return (
@@ -14,7 +14,7 @@ const ProfileHeader = ({ user }) => {
         <Typography variant="h3" className={styles.followText}>
           {user.username}
         </Typography>
-        <BtnPublish />
+        <Button variant="outlineSubtle">Seguir</Button>
       </div>
       <div className={styles.userBibliography}>
         <Typography variant="h2" className={styles.userName}>

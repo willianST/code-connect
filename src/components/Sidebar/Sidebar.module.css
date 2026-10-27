@@ -17,23 +17,6 @@
   width: 200px;
 }
 
-.publishBtn {
-  padding: 12px 16px;
-  background-color: transparent;
-  border: 1px solid var(--highlight-green);
-  border-radius: 8px;
-  color: var(--highlight-green);
-  font-size: 22px;
-  line-height: 150%;
-  font-weight: 500;
-  transition: 0.3s;
-}
-
-.publishBtn:hover {
-  color: var(--graphite);
-  background-color: var(--highlight-green);
-}
-
 .navContainer {
   position: fixed;
   bottom: 0;
@@ -97,9 +80,9 @@
     padding: 40px 24px 80px;
   }
 
-  .publishBtn {
+  /* .publishBtn {
     padding: 12px 30px;
-  }
+  } */
 
   .navContainer {
     position: static;
