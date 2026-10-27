@@ -1,0 +1,59 @@
+/* MOBILE */
+.userAccount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.userImg {
+  width: 160px;
+}
+
+.follow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding-top: 33px;
+}
+
+.follow h3 {
+  color: var(--medium-gray);
+}
+
+.userBibliography .userName {
+  color: var(--highlight-green);
+  text-align: start;
+}
+
+.userBibliography p {
+  color: var(--medium-gray);
+}
+
+.userText {
+  padding-top: 16px;
+}
+
+.projects {
+  display: flex;
+  padding-top: 16px;
+  gap: 10px;
+}
+
+/* TABLET */
+@media (min-width: 648px) {
+  .userAccount {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .userImg {
+    width: 254px;
+  }
+
+  .follow {
+    justify-content: flex-start;
+    padding: 0 0 32px;
+  }
+}
