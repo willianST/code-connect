@@ -1,3 +1,4 @@
+/* MOBILE */
 .userAccount {
   display: flex;
   flex-direction: column;
@@ -21,10 +22,6 @@
   color: var(--medium-gray);
 }
 
-.followText {
-  padding-top: 0;
-}
-
 .userBibliography .userName {
   color: var(--highlight-green);
   text-align: start;
@@ -44,8 +41,19 @@
   gap: 10px;
 }
 
-hr {
-  border: none;
-  height: 2px;
-  background-color: var(--gray);
+/* TABLET */
+@media (min-width: 648px) {
+  .userAccount {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .userImg {
+    width: 254px;
+  }
+
+  .follow {
+    justify-content: flex-start;
+    padding: 0 0 32px;
+  }
 }

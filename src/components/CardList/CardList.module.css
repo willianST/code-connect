@@ -1,0 +1,13 @@
+.cards {
+  display: flex;
+  flex-direction: column;
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}

@@ -11,7 +11,7 @@ function ProfilePage() {
       <Sidebar />
       <main className={styles.wrapper}>
         <ProfileHeader user={USER_PROFILE} />
-
+        <hr />
         <section>
           <nav className={styles.tabs}>
             <button className={`${styles.tab} ${styles.active}`}>
@@ -22,7 +22,7 @@ function ProfilePage() {
           </nav>
         </section>
 
-        <CardList projects={USER_PROJECTS} />
+          <CardList projects={USER_PROJECTS} />
       </main>
     </div>
   );

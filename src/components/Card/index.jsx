@@ -10,7 +10,7 @@ const Card = ({ project }) => {
     <section className={styles.cardContainer}>
       <header className={styles.cardImg}>
         <img src={project.image} alt={project.title} />
-      </header>
+      </header> 
       <main className={styles.cardContent}>
         <Typography variant="h3">{project.title}</Typography>
         <Typography>{project.description}</Typography>
