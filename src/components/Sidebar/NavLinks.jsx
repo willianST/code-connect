@@ -3,34 +3,35 @@ import { IconAccount } from "../Icons/IconAccount";
 import { IconFeed } from "../Icons/IconFeed";
 import { IconInfo } from "../Icons/IconInfo";
 import { IconLogin } from "../Icons/IconLogin";
+import { NavLink as RouterNavLink } from "react-router";
 
 const NavLinks = () => {
   return (
     <nav className={styles.navContainer}>
       <ul className={styles.navList}>
         <li>
-          <a href="#" className={styles.navItem}>
+          <RouterNavLink to="#" className={styles.navItem}>
             <IconFeed />
             <span>Feed</span>
-          </a>
+          </RouterNavLink>
         </li>
         <li>
-          <a href="#" className={styles.navItem}>
+          <RouterNavLink to="/profile" className={styles.navItem}>
             <IconAccount />
             <span>Perfil</span>
-          </a>
+          </RouterNavLink>
         </li>
         <li>
-          <a href="#" className={styles.navItem}>
+          <RouterNavLink to="/" className={styles.navItem}>
             <IconInfo />
             <span>Sobre nós</span>
-          </a>
+          </RouterNavLink>
         </li>
         <li>
-          <a href="#" className={styles.navItem}>
+          <RouterNavLink to="#" className={styles.navItem}>
             <IconLogin />
             <span>Sair</span>
-          </a>
+          </RouterNavLink>
         </li>
       </ul>
     </nav>
