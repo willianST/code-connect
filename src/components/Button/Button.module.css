@@ -9,13 +9,18 @@
   cursor: pointer;
   transition: 0.3s;
   border: 1px solid;
+  background: transparent;
+  font-size: 22px;
+}
+
+.button:hover {
+  scale: 1.03;
 }
 
 .outlineGreen {
   font-size: 22px;
-  background: transparent;
-  border-color: var(--highlight-green);
   color: var(--highlight-green);
+  border-color: var(--highlight-green);
 }
 
 .outlineGreen:hover {
@@ -25,12 +30,36 @@
 
 .outlineSubtle {
   font-size: 18px;
-  background: transparent;
-  border-color: var(--medium-gray);
   color: var(--medium-gray);
+  border-color: var(--medium-gray);
 }
 
 .outlineSubtle:hover {
-  border-color: var(--light-gray);
   color: var(--light-gray);
+  border-color: var(--light-gray);
+}
+
+.outlineRed {
+  color: red;
+  border-color: red;
+}
+
+.outlineRed:hover {
+  color: var(--graphite);
+  background-color: red;
+}
+
+.remove {
+  background: none;
+  border: none;
+  color: var(--dark-gray);
+  cursor: pointer;
+  padding: 5px;
+  font-size: 15px;
+  height: 25px;
+  transition: 0.2s;
+}
+
+.remove:hover {
+  color: red;
 }

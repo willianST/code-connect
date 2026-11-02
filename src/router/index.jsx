@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import AboutPage from "../pages/about-us/AboutPage";
 import ProfilePage from "../pages/profile/ProfilePage";
+import PublishPage from "../pages/publish";
 
 function AppRouter() {
   return (
@@ -8,6 +9,7 @@ function AppRouter() {
       <Routes>
         <Route path="/" element={<AboutPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/publish" element={<PublishPage />} />
       </Routes>
     </BrowserRouter>
   );
