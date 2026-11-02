@@ -1,3 +1,142 @@
 .container {
   padding-bottom: 120px;
 }
+
+.imageContainer {
+  width: 100%;
+  height: 370px;
+  background-color: var(--medium-gray);
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.previewImage {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.placeholderBox {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 20px;
+  color: var(--white);
+  background-color: var(--graphite);
+  transition: 0.3s ease-in-out;
+}
+
+.placeholderBox:hover {
+  background-color: var(--highlight-green);
+  box-shadow: 0px 0px 35px var(--highlight-green);
+  transform: scale(1.05);
+  color: var(--graphite);
+}
+
+.imageName {
+  color: var(--medium-gray);
+  display: flex;
+  align-items: center;
+  margin-top: 5px;
+  gap: 3px;
+}
+
+.imageName button {
+  color: var(--medium-gray);
+}
+
+.imageName button:hover {
+  color: red;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--offwhite);
+  margin: 24px 10px 0;
+}
+
+.inputGroup input,
+.inputGroup textarea {
+  background: var(--medium-gray);
+  color: var(--dark-gray);
+  border: 2px solid transparent;
+  border-radius: 4px;
+  padding: 12px 16px;
+  font-size: 15px;
+  outline: none;
+  width: 100%;
+}
+
+.inputGroup input::placeholder,
+.inputGroup textarea::placeholder {
+  color: var(--dark-gray);
+  opacity: 0.7;
+}
+
+.inputGroup textarea {
+  height: 162px;
+  resize: none;
+}
+
+.inputGroup input:focus,
+.inputGroup textarea:focus {
+  border-color: var(--highlight-green);
+}
+
+.tagsWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 10px 10px 0;
+}
+
+.tagBadge {
+  background-color: var(--medium-gray);
+  border-radius: 4px;
+  padding: 6px 8px;
+  display: flex;
+  color: var(--dark-gray);
+}
+
+.removeTagBtn:hover {
+  color: red;
+}
+
+.buttonGroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 40px 10px 0;
+}
+
+.buttonGroup button {
+  gap: 8px;
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+  .container {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    padding-bottom: 0;
+  }
+
+  .wrapper {
+    max-width: 1400px;
+    padding: 20px 20px 10px 28px;
+  }
+
+  .imageContainer {
+    margin-top: 0;
+  }
+}
