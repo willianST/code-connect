@@ -28,6 +28,19 @@
   background-color: var(--highlight-green);
 }
 
+.glowGreen {
+  color: var(--graphite);
+  background-color: var(--highlight-green);
+  border: none;
+}
+
+.glowGreen:hover {
+  scale: 1;
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 4px 20px rgba(74, 222, 128, 0.4);
+}
+
 .outlineSubtle {
   font-size: 18px;
   color: var(--medium-gray);

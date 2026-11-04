@@ -1,0 +1,226 @@
+.container {
+  margin: 15px;
+  padding: 32px 16px;
+  background-color: var(--dark-gray);
+  border-radius: 16px;
+}
+
+.heroContainer {
+  width: 100%;
+  position: relative;
+}
+
+.heroLogin {
+  margin-top: 0;
+  border-radius: 8px;
+}
+
+.logoOverlay {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 110px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header h2 {
+  text-align: start;
+  font-weight: 600;
+}
+
+.header h3 {
+  font-weight: 500;
+}
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 18px;
+  color: var(--offwhite);
+}
+
+.inputGroup input {
+  background: var(--medium-gray);
+  color: var(--dark-gray);
+  border: 2px solid transparent;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 15px;
+  outline: none;
+  width: 100%;
+}
+
+.inputGroup input::placeholder {
+  color: var(--dark-gray);
+  opacity: 0.7;
+}
+
+.optionsRow {
+  display: flex;
+  justify-content: space-between;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--medium-gray);
+}
+
+.checkboxLabel input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmarkBox {
+  width: 20px;
+  height: 20px;
+  background-color: transparent;
+  border: 2px solid var(--offwhite);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+}
+
+.checkmarkBox::after {
+  content: "";
+  display: none;
+  width: 4px;
+  height: 9px;
+  border: solid var(--highlight-green);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-bottom: 2px;
+}
+
+.checkboxLabel input[type="checkbox"]:checked ~ .checkmarkBox::after {
+  display: block;
+}
+
+.optionsRow a {
+  color: var(--offwhite);
+}
+
+.socialLogin {
+  margin-top: 23px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  width: 100%;
+  color: var(--offwhite);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 2px solid var(--offwhite);
+}
+
+.divider span {
+  padding: 0 16px;
+}
+
+.socialButtons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.socialButtons button {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 4px;
+  border: none;
+  color: var(--offwhite);
+  width: 80px;
+  height: 80px;
+  padding: 0;
+}
+
+.socialButtons span {
+  font-size: 16px;
+}
+
+.registerPrompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  gap: 8px;
+}
+
+.registerPrompt span {
+  color: var(--offwhite);
+}
+
+.registerPrompt a {
+  font-size: 18px;
+  display: flex;
+  gap: 12px;
+  color: var(--highlight-green);
+  text-decoration: none;
+}
+
+/* TABLET */
+@media (min-width: 648px) {
+  .container {
+    padding: 56px 60px;
+  }
+
+  .heroLogin {
+    object-position: 0 80%;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+  .container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 58px 76px;
+    gap: 23px;
+    max-width: 1400px;
+  }
+
+  .heroLogin {
+    height: 650px;
+    object-position: 0 58%;
+  }
+
+  .logoOverlay {
+    width: 130px;
+  }
+}
