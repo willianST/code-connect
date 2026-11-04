@@ -28,9 +28,9 @@ const NavLinks = () => {
           </RouterNavLink>
         </li>
         <li>
-          <RouterNavLink to="#" className={styles.navItem}>
+          <RouterNavLink to="/login" className={styles.navItem}>
             <IconLogin />
-            <span>Sair</span>
+            <span>Login</span>
           </RouterNavLink>
         </li>
       </ul>
