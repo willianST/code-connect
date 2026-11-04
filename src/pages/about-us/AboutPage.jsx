@@ -1,4 +1,7 @@
 import styled from "./About.module.css";
+import aboutHeroM from "../../assets/hero-mobile.png";
+import aboutHeroT from "../../assets/hero-tablet.png";
+import aboutHeroD from "../../assets/hero-desktop.png";
 import programmer from "../../assets/programmer.png";
 import footerLogo from "../../assets/footer-logo.png";
 import Sidebar from "../../components/Sidebar";
@@ -10,7 +13,7 @@ function AboutPage() {
     <div className={styled.container}>
       <Sidebar />
       <main className={styled.wrapper}>
-        <Hero />
+        <Hero heroM={aboutHeroM} heroT={aboutHeroT} heroD={aboutHeroD} />
         <section className={styled.textContainer}>
           <Typography variant="h1">Bem-Vindo ao CodeConnect!</Typography>
           <Typography variant="h2">
