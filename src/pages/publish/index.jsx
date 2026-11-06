@@ -7,6 +7,8 @@ import { IconPublish } from "../../components/Icons/IconPublish";
 import { IconTrash } from "../../components/Icons/IconTrash";
 import { useNavigate } from "react-router";
 import Typography from "../../components/Typography";
+import FormSection from "../../components/FormSection";
+import InputField from "../../components/InputField";
 
 function PublishPage() {
   const [imgPreview, setImgPreview] = useState(null);
@@ -84,76 +86,76 @@ function PublishPage() {
       <Sidebar />
       <div className={styles.wrapper}>
         <form onSubmit={handleSubmit}>
-          <div className={styles.imageContainer}>
-            {imgPreview ? (
-              <img
-                src={imgPreview}
-                alt="Preview do projeto"
-                className={styles.previewImage}
-              />
-            ) : (
-              <div
-                className={styles.placeholderBox}
-                onClick={handleButtonClick}
-              >
-                <IconArrowUp />
-              </div>
+          <FormSection legend="Informações da publicação">
+            <div className={styles.imageContainer}>
+              {imgPreview ? (
+                <img
+                  src={imgPreview}
+                  alt="Preview do projeto"
+                  className={styles.previewImage}
+                />
+              ) : (
+                <div
+                  className={styles.placeholderBox}
+                  onClick={handleButtonClick}
+                >
+                  <IconArrowUp />
+                </div>
+              )}
+            </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+              style={{ display: "none" }}
+            />
+
+            {imgName && (
+              <Typography className={styles.imageName}>
+                {imgName}
+                <Button variant="remove" onClick={handleRemoveImage}>
+                  x
+                </Button>
+              </Typography>
             )}
-          </div>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            onChange={handleImageChange}
-            style={{ display: "none" }}
-          />
 
-          {imgName && (
-            <Typography className={styles.imageName}>
-              {imgName}
-              <Button variant="remove" onClick={handleRemoveImage}>
-                x
-              </Button>
-            </Typography>
-          )}
+            <div className={styles.inputGroupBox}>
+              <InputField
+                htmlFor="name"
+                type="text"
+                placeholder="React zero to hero"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+              >
+                Nome do projeto
+              </InputField>
 
-          <div className={styles.inputGroup}>
-            <label htmlFor="name">Nome do projeto</label>
-            <input
-              id="name"
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="React zero to hero"
-            />
-          </div>
+              <label htmlFor="description">Descrição</label>
+              <textarea
+                id="description"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Escreva uma descrição..."
+              ></textarea>
 
-          <div className={styles.inputGroup}>
-            <label htmlFor="description">Descrição</label>
-            <textarea
-              id="description"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="Escreva uma descrição..."
-            ></textarea>
-          </div>
-
-          <div className={styles.inputGroup}>
-            <label htmlFor="tags">Tags</label>
-            <input
-              id="tags"
-              type="text"
-              value={tagInput}
-              onChange={(e) => setTagInput(e.target.value)}
-              onKeyDown={handleKeyDown}
-              maxLength={30}
-              placeholder={
-                tags.length === 0
-                  ? "Digite e pressione Enter"
-                  : "Adicionar outra..."
-              }
-            />
-          </div>
+              <InputField
+                htmlFor="tags"
+                type="text"
+                placeholder={
+                  tags.length === 0
+                    ? "Digite e pressione Enter"
+                    : "Adicionar outra..."
+                }
+                value={tagInput}
+                onChange={(e) => setTagInput(e.target.value)}
+                onKeyDown={handleKeyDown}
+                maxLength={30}
+              >
+                Tags
+              </InputField>
+            </div>
+          </FormSection>
           {tags.length > 0 && (
             <div className={styles.tagsWrapper}>
               {tags.map((tag, index) => (
