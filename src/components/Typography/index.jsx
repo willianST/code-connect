@@ -7,17 +7,16 @@ const Typography = ({
   color,
   ...props
 }) => {
-  let Tag;
-  switch (variant) {
-    case "h1":
-    case "h2":
-    case "h3":
-      Tag = variant;
-      break;
-    default:
-      Tag = "p";
-      break;
-  }
+const allowedTags = {
+    h1: "h1",
+    h2: "h2",
+    h3: "h3",
+    h4: "h4",
+    h5: "h5",
+    h6: "h6",
+  };
+
+  const Tag = allowedTags[variant] || "p";
 
   const variantClass = styles[variant] || "";
   const combinedClass = `${variantClass} ${className}`.trim();
