@@ -1,0 +1,37 @@
+.heroContainer {
+  width: 100%;
+  position: relative;
+}
+
+.heroLogin {
+  margin-top: 0;
+  border-radius: 8px;
+}
+
+.logoOverlay {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 110px;
+}
+
+/* TABLET */
+@media (min-width: 648px) {
+  .heroLogin {
+    object-position: 0 80%;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+  .heroLogin {
+    height: 650px;
+    object-position: 0 58%;
+  }
+
+  .logoOverlay {
+    width: 130px;
+  }
+}
