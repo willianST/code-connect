@@ -1,0 +1,157 @@
+.wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.container {
+  width: 100%;
+  padding: 32px 16px;
+  background-color: var(--dark-gray);
+  border-radius: 16px;
+}
+
+.heroContainer {
+  width: 100%;
+  position: relative;
+}
+
+.heroLogin {
+  margin-top: 0;
+  border-radius: 8px;
+}
+
+.logoOverlay {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 110px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header h2 {
+  text-align: start;
+  font-weight: 600;
+}
+
+.header h3 {
+  font-weight: 500;
+}
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.socialLogin {
+  margin-top: 23px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  color: var(--offwhite);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 2px solid var(--offwhite);
+}
+
+.divider h5 {
+  padding: 0 16px;
+}
+
+.socialButtons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.socialButtons button {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 4px;
+  border: none;
+  color: var(--offwhite);
+  width: 80px;
+  height: 65px;
+  padding: 0;
+}
+
+.registerPrompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  gap: 8px;
+}
+
+.registerPrompt h4 {
+  transition: 0.2s;
+}
+
+.registerPrompt h4:hover {
+  opacity: 0.5;
+}
+
+.registerNav {
+  display: flex;
+  gap: 12px;
+  color: var(--highlight-green);
+  text-decoration: none;
+}
+
+/* TABLET */
+@media (min-width: 648px) {
+  .container {
+    padding: 56px 60px;
+  }
+
+  .heroLogin {
+    object-position: 0 80%;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+  .container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 58px 76px;
+    gap: 23px;
+    max-width: 1400px;
+  }
+
+  .heroLogin {
+    height: 100%;
+    object-position: 0 58%;
+  }
+
+  .logoOverlay {
+    width: 130px;
+  }
+}
