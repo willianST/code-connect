@@ -1,16 +1,19 @@
 import { BrowserRouter, Route, Routes } from "react-router";
-import AboutPage from "../pages/about-us/AboutPage";
+import LoginPage from "../pages/login/LoginPage";
+import RegisterPage from "../pages/register/RegisterPage";
+import PublishPage from "../pages/publish/PublishPage";
 import ProfilePage from "../pages/profile/ProfilePage";
-import PublishPage from "../pages/publish";
-import Login from "../pages/login";
-import Register from "../pages/register";
+import AboutPage from "../pages/about-us/AboutPage";
 
 function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="/auth">
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+        </Route>
+
         <Route path="/" element={<AboutPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/publish" element={<PublishPage />} />
