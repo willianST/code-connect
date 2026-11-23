@@ -2,7 +2,11 @@ import styles from "./Login.module.css";
 import heroM from "../../assets/heroM-login.png";
 import heroT from "../../assets/heroT-login.png";
 import heroD from "../../assets/heroD-login.png";
-import { NavLink as RouterNavLink, useNavigate } from "react-router";
+import {
+  NavLink as RouterNavLink,
+  useLocation,
+  useNavigate,
+} from "react-router";
 import InputField from "../../components/InputField/index.jsx";
 import Typography from "../../components/Typography/index.jsx";
 import AuthStructure from "../../components/AuthStructure/index.jsx";
@@ -16,6 +20,11 @@ function LoginPage() {
   const [remember, setRemember] = useState(false);
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from || "/";
+
+  const message = location.state?.message;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,8 +32,7 @@ function LoginPage() {
     const result = await login(email, password, remember);
 
     if (result.success) {
-      console.log("Login feito com sucesso!", result.data);
-      navigate("/");
+      navigate(from, { replace: true });
     } else {
       console.error("Erro ao fazer login:", result.error);
     }
@@ -43,6 +51,7 @@ function LoginPage() {
       footerLinkNav="/auth/register"
       footerLinkText="Crie seu cadastro!"
     >
+      {message && <Typography variant="h6" className={styles.alert}>{message}</Typography>}
       <InputField
         htmlFor="email"
         type="email"

@@ -1,3 +1,7 @@
+.alert.alert {
+  color: var(--highlight-green);
+}
+
 .optionsRow {
   display: flex;
   justify-content: space-between;
