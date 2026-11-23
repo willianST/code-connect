@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 const BASE_URL = "http://localhost:3000";
 
 function getToken() {
-  localStorage.getItem("access_token") ||
-    sessionStorage.getItem("access_token");
+  return (
+    localStorage.getItem("access_token") ||
+    sessionStorage.getItem("access_token")
+  );
 }
 
 export const usePosts = (userId = null) => {
@@ -38,10 +40,9 @@ export const usePosts = (userId = null) => {
       const response = await fetch(`${BASE_URL}/blog-posts`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           Authorization: `Bearer ${getToken()}`,
         },
-        body: JSON.stringify(postData),
+        body: postData,
       });
 
       if (!response.ok) throw new Error("Erro ao criar post");
