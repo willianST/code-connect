@@ -1,7 +1,7 @@
 import styles from "./CardList.module.css";
-import Card from "../Card";
+import { Card } from "../Card";
 
-const CardList = ({ projects }) => {
+export const CardList = ({ projects }) => {
   return (
     <div className={styles.cards}>
       {projects.map((project) => (
@@ -10,5 +10,3 @@ const CardList = ({ projects }) => {
     </div>
   );
 };
-
-export default CardList;

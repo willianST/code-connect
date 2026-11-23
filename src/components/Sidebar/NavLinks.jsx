@@ -6,23 +6,20 @@ import { IconLogin } from "../Icons/IconLogin";
 import { NavLink as RouterNavLink, useNavigate } from "react-router";
 import { useAuth } from "../../hooks/userAuth";
 
-const NavLinks = () => {
+export const NavLinks = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  const handleClick = (e) => {
-    if (user) {
-      e.preventDefault();
-      logout();
-      navigate("/auth/login");
-    }
+  const handleLogout = () => {
+    logout();
+    navigate("/auth/login");
   };
 
   return (
     <nav className={styles.navContainer}>
       <ul className={styles.navList}>
         <li>
-          <RouterNavLink to="#" className={styles.navItem}>
+          <RouterNavLink to="/" className={styles.navItem}>
             <IconFeed />
             <span>Feed</span>
           </RouterNavLink>
@@ -34,24 +31,29 @@ const NavLinks = () => {
           </RouterNavLink>
         </li>
         <li>
-          <RouterNavLink to="/" className={styles.navItem}>
+          <RouterNavLink to="/about" className={styles.navItem}>
             <IconInfo />
             <span>Sobre nós</span>
           </RouterNavLink>
         </li>
         <li>
-          <RouterNavLink
-            to="/auth/login"
-            className={styles.navItem}
-            onClick={handleClick}
-          >
-            <IconLogin />
-            <span>{user ? "Sair" : "Login"}</span>
-          </RouterNavLink>
+          {user ? (
+            <button
+              type="button"
+              className={styles.navItem}
+              onClick={handleLogout}
+            >
+              <IconLogin />
+              <span>Sair</span>
+            </button>
+          ) : (
+            <RouterNavLink to="/auth/login" className={styles.navItem}>
+              <IconLogin />
+              <span>Login</span>
+            </RouterNavLink>
+          )}
         </li>
       </ul>
     </nav>
   );
 };
-
-export default NavLinks;

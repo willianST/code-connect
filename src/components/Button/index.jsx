@@ -1,13 +1,12 @@
 import styles from "./Button.module.css";
 
-const Button = ({
+export const Button = ({
   children,
   variant = "default",
   className,
   icon: Icon,
   ...props
 }) => {
-  
   const baseClass = styles.button || "";
   const variantClass = styles[variant] || "";
   const combinedClass = `${baseClass} ${variantClass} ${className}`.trim();
@@ -19,5 +18,3 @@ const Button = ({
     </button>
   );
 };
-
-export default Button;

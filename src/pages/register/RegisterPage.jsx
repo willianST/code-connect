@@ -2,14 +2,14 @@ import styles from "./Register.module.css";
 import heroM from "../../assets/heroM-register.png";
 import heroT from "../../assets/heroT-register.png";
 import heroD from "../../assets/heroD-register.png";
-import AuthStructure from "../../components/AuthStructure";
-import InputField from "../../components/InputField";
-import Typography from "../../components/Typography";
+import { AuthStructure } from "../../components/AuthStructure";
+import { InputField } from "../../components/InputField";
+import { Typography } from "../../components/Typography";
 import { useAuth } from "../../hooks/userAuth";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
-function RegisterPage() {
+export const RegisterPage = () => {
   const { register } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -87,6 +87,4 @@ function RegisterPage() {
       </div>
     </AuthStructure>
   );
-}
-
-export default RegisterPage;
+};

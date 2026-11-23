@@ -7,13 +7,13 @@ import {
   useLocation,
   useNavigate,
 } from "react-router";
-import InputField from "../../components/InputField/index.jsx";
-import Typography from "../../components/Typography/index.jsx";
-import AuthStructure from "../../components/AuthStructure/index.jsx";
+import { InputField } from "../../components/InputField/index.jsx";
+import { Typography } from "../../components/Typography/index.jsx";
+import { AuthStructure } from "../../components/AuthStructure/index.jsx";
 import { useState } from "react";
 import { useAuth } from "../../hooks/userAuth.js";
 
-function LoginPage() {
+export const LoginPage = () => {
   const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -51,7 +51,11 @@ function LoginPage() {
       footerLinkNav="/auth/register"
       footerLinkText="Crie seu cadastro!"
     >
-      {message && <Typography variant="h6" className={styles.alert}>{message}</Typography>}
+      {message && (
+        <Typography variant="h6" className={styles.alert}>
+          {message}
+        </Typography>
+      )}
       <InputField
         htmlFor="email"
         type="email"
@@ -89,6 +93,4 @@ function LoginPage() {
       </div>
     </AuthStructure>
   );
-}
-
-export default LoginPage;
+};

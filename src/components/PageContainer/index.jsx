@@ -1,7 +1,11 @@
-import Sidebar from "../Sidebar";
 import styles from "./PageContainer.module.css";
+import { Sidebar } from "../Sidebar";
 
-const PageContainer = ({ children, containerClassName, wrapperClassName }) => {
+export const PageContainer = ({
+  children,
+  containerClassName,
+  wrapperClassName,
+}) => {
   return (
     <div className={`${styles.container} ${containerClassName}`.trim()}>
       <Sidebar />
@@ -11,5 +15,3 @@ const PageContainer = ({ children, containerClassName, wrapperClassName }) => {
     </div>
   );
 };
-
-export default PageContainer;

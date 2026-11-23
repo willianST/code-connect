@@ -1,13 +1,13 @@
 import styles from "./Typography.module.css";
 
-const Typography = ({
+export const Typography = ({
   children,
   className = "",
   variant = "p",
   color,
   ...props
 }) => {
-const allowedTags = {
+  const allowedTags = {
     h1: "h1",
     h2: "h2",
     h3: "h3",
@@ -34,5 +34,3 @@ const allowedTags = {
     </Tag>
   );
 };
-
-export default Typography;

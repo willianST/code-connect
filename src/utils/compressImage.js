@@ -1,4 +1,4 @@
-export function compressImage(file, maxWidth = 800, quality = 0.7) {
+export const compressImage = (file, maxWidth = 800, quality = 0.7) => {
   return new Promise((resolve, reject) => {
     // Converte o arquivo recebido para Base64
     const reader = new FileReader();
@@ -48,4 +48,4 @@ export function compressImage(file, maxWidth = 800, quality = 0.7) {
 
     reader.onerror = (err) => reject(err);
   });
-}
+};

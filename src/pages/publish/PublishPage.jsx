@@ -1,18 +1,18 @@
 import styles from "./Publish.module.css";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { IconArrowUp } from "../../components/Icons/IconArrowUp";
-import Button from "../../components/Button";
 import { IconPublish } from "../../components/Icons/IconPublish";
 import { IconTrash } from "../../components/Icons/IconTrash";
-import { useNavigate } from "react-router";
-import Typography from "../../components/Typography";
-import FormSection from "../../components/FormSection";
-import InputField from "../../components/InputField";
-import { usePosts } from "../../hooks/usePosts";
-import PageContainer from "../../components/PageContainer";
+import { IconArrowUp } from "../../components/Icons/IconArrowUp";
+import { Button } from "../../components/Button";
+import { Typography } from "../../components/Typography";
+import { FormSection } from "../../components/FormSection";
+import { InputField } from "../../components/InputField";
+import { PageContainer } from "../../components/PageContainer";
 import { compressImage } from "../../utils/compressImage";
+import { useNavigate } from "react-router";
+import { usePosts } from "../../hooks/usePosts";
 
-function PublishPage() {
+export const PublishPage = () => {
   const { createPost } = usePosts();
   const [imgFile, setImgFile] = useState(null);
   const [imgName, setImgName] = useState("");
@@ -157,6 +157,4 @@ function PublishPage() {
       </form>
     </PageContainer>
   );
-}
-
-export default PublishPage;
+};

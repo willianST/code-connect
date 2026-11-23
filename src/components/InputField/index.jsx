@@ -1,6 +1,12 @@
 import styles from "./InputField.module.css";
 
-const InputField = ({ children, htmlFor, type, placeholder, ...props }) => {
+export const InputField = ({
+  children,
+  htmlFor,
+  type,
+  placeholder,
+  ...props
+}) => {
   return (
     <div className={styles.inputGroup}>
       <label htmlFor={htmlFor}>{children}</label>
@@ -14,5 +20,3 @@ const InputField = ({ children, htmlFor, type, placeholder, ...props }) => {
     </div>
   );
 };
-
-export default InputField;

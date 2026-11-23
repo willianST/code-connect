@@ -2,15 +2,15 @@ import styles from "./AuthStructure.module.css";
 import logo from "../../assets/logo.png";
 import github from "../../assets/github.png";
 import gmail from "../../assets/gmail.png";
-import Button from "../Button";
-import FormSection from "../FormSection";
-import Hero from "../Hero";
+import { Button } from "../Button";
+import { FormSection } from "../FormSection";
+import { Hero } from "../Hero";
 import { IconAssignement } from "../Icons/IconAssignement";
-import Typography from "../Typography";
+import { Typography } from "../Typography";
 import { NavLink as RouterNavLink } from "react-router";
 import { IconArrowFoward } from "../Icons/IconArrowFoward";
 
-const AuthStructure = ({
+export const AuthStructure = ({
   heroM,
   heroT,
   heroD,
@@ -24,8 +24,8 @@ const AuthStructure = ({
   footerLinkText,
 }) => {
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.container}>
+    <div className={styles.container}>
+      <div className={styles.wrapper}>
         <div className={styles.heroContainer}>
           <Hero
             heroM={heroM}
@@ -87,5 +87,3 @@ const AuthStructure = ({
     </div>
   );
 };
-
-export default AuthStructure;

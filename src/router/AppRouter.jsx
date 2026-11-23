@@ -1,14 +1,14 @@
 import { BrowserRouter, Route, Routes } from "react-router";
-import LoginPage from "../pages/login/LoginPage";
-import RegisterPage from "../pages/register/RegisterPage";
-import PublishPage from "../pages/publish/PublishPage";
-import ProfilePage from "../pages/profile/ProfilePage";
-import AboutPage from "../pages/about-us/AboutPage";
-import FeedPage from "../pages/feed/FeedPage";
+import { LoginPage } from "../pages/login/LoginPage";
+import { RegisterPage } from "../pages/register/RegisterPage";
+import { PublishPage } from "../pages/publish/PublishPage";
+import { ProfilePage } from "../pages/profile/ProfilePage";
+import { AboutPage } from "../pages/about-us/AboutPage";
+import { FeedPage } from "../pages/feed/FeedPage";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { useAuth } from "../hooks/userAuth";
 
-function AppRouter() {
+export const AppRouter = () => {
   const { isAuthenticated } = useAuth();
   return (
     <BrowserRouter>
@@ -28,6 +28,4 @@ function AppRouter() {
       </Routes>
     </BrowserRouter>
   );
-}
-
-export default AppRouter;
+};

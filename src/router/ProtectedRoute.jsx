@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router";
 
-export function ProtectedRoute({ isAuthenticated }) {
+export const ProtectedRoute = ({ isAuthenticated }) => {
   const location = useLocation();
 
   if (!isAuthenticated) {
@@ -16,4 +16,4 @@ export function ProtectedRoute({ isAuthenticated }) {
     );
   }
   return <Outlet />;
-}
+};
