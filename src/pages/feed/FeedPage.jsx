@@ -6,7 +6,7 @@ export const FeedPage = () => {
   const { posts } = usePosts();
   return (
     <PageContainer>
-      <CardList projects={posts} />
+      <CardList posts={posts} />
     </PageContainer>
   );
 };

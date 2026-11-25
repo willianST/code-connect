@@ -21,6 +21,7 @@ export const AppRouter = () => {
         <Route element={<ProtectedRoute isAuthenticated={isAuthenticated} />}>
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/publish" element={<PublishPage />} />
+          <Route path="/publish/:id" element={<PublishPage />} />
         </Route>
 
         <Route path="/" element={<FeedPage />} />

@@ -56,6 +56,40 @@
   gap: 5px;
 }
 
+.actionsMenu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.actionsMenu button {
+  border: none;
+  padding: 0;
+  color: var(--medium-gray);
+}
+
+.actionsMenu button:hover {
+  color: var(--offwhite);
+}
+
+.menu {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 5px;
+  padding-right: 10px;
+}
+
+.menu span {
+  color: var(--medium-gray);
+}
+
+.menu span:hover {
+  color: var(--offwhite);
+}
+
 .cardAuthor {
   display: flex;
   align-items: center;

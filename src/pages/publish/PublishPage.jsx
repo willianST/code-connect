@@ -9,21 +9,33 @@ import { FormSection } from "../../components/FormSection";
 import { InputField } from "../../components/InputField";
 import { PageContainer } from "../../components/PageContainer";
 import { compressImage } from "../../utils/compressImage";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate, useParams } from "react-router";
 import { usePosts } from "../../hooks/usePosts";
+import { IconArrowBack } from "../../components/Icons/IconArrowBack";
 
 export const PublishPage = () => {
-  const { createPost } = usePosts();
+  const { createPost, updatePost } = usePosts();
   const [imgFile, setImgFile] = useState(null);
   const [imgName, setImgName] = useState("");
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
+
+  const { state } = useLocation();
+  const postToEdit = state?.post;
+
+  const [title, setTitle] = useState(() => postToEdit?.title ?? "");
+  const [description, setDescription] = useState(() => postToEdit?.body ?? "");
 
   const fileInputRef = useRef(null);
   const navigate = useNavigate();
 
+  const { id } = useParams();
+
+  const isEditing = Boolean(id);
+
+  const existingImage = postToEdit?.cover || postToEdit?.image || "";
+
   const imgPreview = useMemo(() => {
-    return imgFile ? URL.createObjectURL(imgFile) : null;
+    if (!imgFile) return null;
+    return URL.createObjectURL(imgFile);
   }, [imgFile]);
 
   useEffect(() => {
@@ -55,6 +67,11 @@ export const PublishPage = () => {
   };
 
   const handleDiscard = () => {
+    if (isEditing) {
+      navigate("/profile");
+      return;
+    }
+
     setTitle("");
     setDescription("");
     handleRemoveImage();
@@ -63,6 +80,18 @@ export const PublishPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (isEditing) {
+      const updated = await updatePost(id, {
+        title,
+        body: description,
+        markdown: description,
+      });
+      if (updated) {
+        navigate("/profile");
+      }
+      return;
+    }
 
     if (!imgFile) {
       alert("Por favor, selecione uma imagem de capa.");
@@ -78,7 +107,7 @@ export const PublishPage = () => {
     const success = await createPost(formData);
 
     if (success) {
-      navigate("/");
+      navigate("/profile");
     }
   };
 
@@ -87,7 +116,15 @@ export const PublishPage = () => {
       <form onSubmit={handleSubmit}>
         <FormSection legend="Informações da publicação">
           <div className={styles.imageContainer}>
-            {imgFile ? (
+            {isEditing ? (
+              existingImage && (
+                <img
+                  src={existingImage}
+                  alt={title || "Imagem do post"}
+                  className={styles.previewImage}
+                />
+              )
+            ) : imgFile ? (
               <img
                 src={imgPreview}
                 alt="Preview da imagem"
@@ -146,11 +183,11 @@ export const PublishPage = () => {
 
         <div className={styles.buttonGroup}>
           <Button variant="outlineRed" type="button" onClick={handleDiscard}>
-            Descartar
-            <IconTrash />
+            {isEditing ? "Voltar" : "Descartar"}
+            {isEditing ? <IconArrowBack /> : <IconTrash />}
           </Button>
           <Button variant="outlineGreen" type="submit">
-            Publicar
+            {isEditing ? "Atualizar" : "Publicar"}
             <IconPublish />
           </Button>
         </div>

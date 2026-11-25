@@ -2,38 +2,84 @@ import styles from "./Card.module.css";
 import { Typography } from "../Typography";
 import { IconCode } from "../Icons/IconCode";
 import { IconComment } from "../Icons/IconComment";
+import { useState } from "react";
+import { Button } from "../Button";
+import { IconEllipsisMenu } from "../Icons/IconEllipsisMenu";
 
-export const Card = ({ project }) => {
+export const Card = ({ post, onDelete, onEdit }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const hasActions = Boolean(onDelete || onEdit);
+
   return (
     <section className={styles.cardContainer}>
       <header className={styles.header}>
         <figure className={styles.figure}>
-          <img src={project.cover} alt={project.title} />
+          <img src={post.cover} alt={post.title} />
         </figure>
       </header>
       <main className={styles.cardContent}>
-        <Typography variant="h3">{project.title}</Typography>
-        <Typography>{project.body}</Typography>
+        <Typography variant="h3">{post.title}</Typography>
+        <Typography>{post.body}</Typography>
         <footer className={styles.cardFooter}>
           <div className={styles.cardActions}>
             <button className={styles.actionBtn}>
               <IconCode />
-              <span>{project.likes}</span>
+              <span>{post.likes}</span>
             </button>
             <button className={styles.actionBtn}>
               <IconComment />
-              <span>{project.comments?.length}</span>
+              <span>{post.comments?.length}</span>
             </button>
           </div>
 
-          <div className={styles.cardAuthor}>
-            <img
-              src={project.author.avatar}
-              alt="Avatar"
-              className={styles.authorImg}
-            />
-            <Typography>{project.author.name}</Typography>
-          </div>
+          {hasActions ? (
+            <div className={styles.actionsMenu}>
+              <Button
+                type="button"
+                aria-label="Ações do post"
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen((prev) => !prev)}
+              >
+                <IconEllipsisMenu />
+              </Button>
+
+              {menuOpen && (
+                <div className={styles.menu} role="menu">
+                  <Button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onEdit(post);
+                    }}
+                  >
+                    <Typography variant="span">Atualizar</Typography>
+                  </Button>
+                  {onDelete && (
+                    <Button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        onDelete(post.id);
+                      }}
+                    >
+                      <Typography variant="span">Apagar</Typography>
+                    </Button>
+                  )}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className={styles.cardAuthor}>
+              <img
+                src={post.author.avatar}
+                alt=""
+                className={styles.authorImg}
+              />
+              <Typography>{post.author.name}</Typography>
+            </div>
+          )}
         </footer>
       </main>
     </section>

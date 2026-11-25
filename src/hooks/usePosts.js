@@ -70,7 +70,6 @@ export const usePosts = (userId = null) => {
       if (!response.ok) throw new Error("Erro ao atualizar post");
 
       const updatedPost = await response.json();
-
       setPosts((prevPosts) =>
         prevPosts.map((post) => (post.id === postId ? updatedPost : post)),
       );

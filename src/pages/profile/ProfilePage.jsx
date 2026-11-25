@@ -4,10 +4,26 @@ import { CardList } from "../../components/CardList";
 import { ProfileHeader } from "../../components/ProfileHeader";
 import { useAuth } from "../../hooks/userAuth";
 import { usePosts } from "../../hooks/usePosts";
+import { useNavigate } from "react-router";
 
 export const ProfilePage = () => {
   const { user } = useAuth();
-  const { posts } = usePosts(user.id);
+  const { posts, deletePost } = usePosts(user.id);
+
+  const navigate = useNavigate();
+
+  const handleDeletePost = async (postId) => {
+    const confirmed = window.confirm(
+      "Tem certeza que deseja apagar este post?",
+    );
+    if (!confirmed) return;
+
+    await deletePost(postId);
+  };
+
+  const handleEditPost = (post) => {
+    navigate(`/publish/${post.id}`, { state: { post } });
+  };
 
   return (
     <PageContainer>
@@ -23,7 +39,11 @@ export const ProfilePage = () => {
         </nav>
       </section>
 
-      <CardList projects={posts} />
+      <CardList
+        posts={posts}
+        onDelete={handleDeletePost}
+        onEdit={handleEditPost}
+      />
     </PageContainer>
   );
 };
