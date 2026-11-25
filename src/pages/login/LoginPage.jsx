@@ -52,7 +52,7 @@ export const LoginPage = () => {
       footerLinkText="Crie seu cadastro!"
     >
       {message && (
-        <Typography variant="h6" className={styles.alert}>
+        <Typography variant="span" className={styles.alert}>
           {message}
         </Typography>
       )}

@@ -64,11 +64,11 @@ export const AuthStructure = ({
               <div className={styles.socialButtons}>
                 <Button>
                   <img src={github} alt="Github" />
-                  <Typography variant="h6">Github</Typography>
+                  <Typography variant="span">Github</Typography>
                 </Button>
                 <Button>
                   <img src={gmail} alt="Gmail" />
-                  <Typography variant="h6">Gmail</Typography>
+                  <Typography variant="span">Gmail</Typography>
                 </Button>
               </div>
             </div>

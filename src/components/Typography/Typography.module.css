@@ -1,5 +1,5 @@
 .h1 {
-  font-size: 37px;
+  font-size: 2.313rem;
   line-height: 120%;
   font-weight: 500;
   color: var(--typography-color);
@@ -7,7 +7,7 @@
 }
 
 .h2 {
-  font-size: 31px;
+  font-size: 1.9375rem;
   line-height: 120%;
   font-weight: 500;
   color: var(--typography-color);
@@ -15,35 +15,35 @@
 }
 
 .h3 {
-  font-size: 22px;
+  font-size: 1.375rem;
   line-height: 150%;
   font-weight: 600;
   color: var(--typography-color);
 }
 
 .h4 {
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 150%;
   font-weight: 600;
   color: var(--typography-color);
 }
 
 .h5 {
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 150%;
   font-weight: 400;
   color: var(--typography-color);
 }
 
-.h6 {
-  font-size: 13px;
+.span {
+  font-size: 0.8125rem;
   line-height: 150%;
   font-weight: 500;
   color: var(--typography-color);
 }
 
 .p {
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 150%;
   font-weight: 400;
   color: var(--typography-color);
