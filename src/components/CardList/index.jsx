@@ -1,14 +1,12 @@
 import styles from "./CardList.module.css";
-import Card from "../Card";
+import { Card } from "../Card";
 
-const CardList = ({ projects }) => {
+export const CardList = ({ posts = [], onDelete, onEdit }) => {
   return (
     <div className={styles.cards}>
-      {projects.map((project) => (
-        <Card key={project.id} project={project} />
+      {posts.map((post) => (
+        <Card key={post.id} post={post} onDelete={onDelete} onEdit={onEdit} />
       ))}
     </div>
   );
 };
-
-export default CardList;

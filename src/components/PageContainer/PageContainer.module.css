@@ -1,0 +1,25 @@
+/* MOBILE */
+.container {
+  padding-bottom: 120px;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 48px;
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+  .container {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    padding-bottom: 0;
+  }
+
+  .wrapper {
+    max-width: 1400px;
+    padding: 20px 20px 10px 28px;
+  }
+}

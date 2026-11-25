@@ -1,6 +1,6 @@
-import styles from "./FormSection.module.css"
+import styles from "./FormSection.module.css";
 
-const FormSection = ({ className, legend, children }) => {
+export const FormSection = ({ className, legend, children }) => {
   return (
     <fieldset className={className}>
       <legend className={styles.legend}>{legend}</legend>
@@ -8,5 +8,3 @@ const FormSection = ({ className, legend, children }) => {
     </fieldset>
   );
 };
-
-export default FormSection;

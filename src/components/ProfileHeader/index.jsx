@@ -1,8 +1,14 @@
 import styles from "./ProfileHeader.module.css";
-import Button from "../Button";
-import Typography from "../Typography";
+import { Button } from "../Button";
+import { Typography } from "../Typography";
 
-const ProfileHeader = ({ user }) => {
+export const ProfileHeader = ({ user }) => {
+  const userBio = {
+    bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    projectsCount: 3,
+    connectionsCount: 25,
+  };
+
   return (
     <section className={styles.userAccount}>
       <img
@@ -21,15 +27,13 @@ const ProfileHeader = ({ user }) => {
           <Typography variant="h2" className={styles.userName}>
             {user.name}
           </Typography>
-          <Typography className={styles.userText}>{user.bio}</Typography>
+          <Typography className={styles.userText}>{userBio.bio}</Typography>
           <div className={styles.projects}>
-            <Typography>{user.projectsCount} Projetos</Typography>
-            <Typography>{user.connectionsCount} Conexões</Typography>
+            <Typography>{userBio.projectsCount} Projetos</Typography>
+            <Typography>{userBio.connectionsCount} Conexões</Typography>
           </div>
         </div>
       </div>
     </section>
   );
 };
-
-export default ProfileHeader;

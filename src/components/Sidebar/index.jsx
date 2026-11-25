@@ -1,10 +1,10 @@
 import styles from "./Sidebar.module.css";
-import Logo from "./Logo";
-import NavLinks from "./NavLinks";
-import Button from "../Button";
+import { Logo } from "./Logo";
+import { NavLinks } from "./NavLinks";
+import { Button } from "../Button";
 import { useNavigate } from "react-router";
 
-const Sidebar = () => {
+export const Sidebar = () => {
   const navigate = useNavigate();
 
   return (
@@ -19,5 +19,3 @@ const Sidebar = () => {
     </aside>
   );
 };
-
-export default Sidebar;

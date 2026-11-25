@@ -1,12 +1,12 @@
-.container {
-  padding-bottom: 120px;
+.wrapperPublish.wrapperPublish {
+  align-items: normal;
+  margin: 0 5px;
 }
 
 .imageContainer {
   width: 100%;
   height: 370px;
   background-color: var(--medium-gray);
-  margin-top: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -62,7 +62,7 @@
   flex-direction: column;
   gap: 10px;
   color: var(--offwhite);
-  margin: 24px 10px 0;
+  margin-top: 24px;
 }
 
 .inputGroupBox textarea {
@@ -87,30 +87,11 @@
   border-color: var(--highlight-green);
 }
 
-.tagsWrapper {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin: 10px 10px 0;
-}
-
-.tagBadge {
-  background-color: var(--medium-gray);
-  border-radius: 4px;
-  padding: 6px 8px;
-  display: flex;
-  color: var(--dark-gray);
-}
-
-.removeTagBtn:hover {
-  color: red;
-}
-
 .buttonGroup {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 40px 10px 0;
+  margin-top: 40px;
 }
 
 .buttonGroup button {
@@ -119,17 +100,6 @@
 
 /* DESKTOP */
 @media (min-width: 1024px) {
-  .container {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    padding-bottom: 0;
-  }
-
-  .wrapper {
-    max-width: 1400px;
-    padding: 20px 20px 10px 28px;
-  }
-
   .imageContainer {
     margin-top: 0;
   }

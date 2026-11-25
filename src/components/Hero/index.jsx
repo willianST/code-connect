@@ -1,6 +1,6 @@
 import styles from "./Hero.module.css";
 
-const Hero = ({ heroM, heroT, heroD, altText, className }) => {
+export const Hero = ({ heroM, heroT, heroD, altText, className }) => {
   const defaultClassName = styles.hero;
   const combinedClass = `${defaultClassName} ${className}`.trim();
 
@@ -16,5 +16,3 @@ const Hero = ({ heroM, heroT, heroD, altText, className }) => {
     </picture>
   );
 };
-
-export default Hero;

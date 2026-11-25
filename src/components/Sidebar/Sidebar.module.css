@@ -43,6 +43,7 @@
   font-size: 18px;
   line-height: 150%;
   font-weight: 500;
+  background-color: transparent;
 }
 
 .navItem:hover {
@@ -67,7 +68,10 @@
   .sidebar {
     background-color: var(--dark-gray);
     width: 180px;
-    height: 100%;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    align-self: start;
   }
 
   .topContainer {
@@ -77,12 +81,8 @@
   }
 
   .logo {
-    padding: 40px 24px 80px;
+    padding: 40px 24px 55px;
   }
-
-  /* .publishBtn {
-    padding: 12px 30px;
-  } */
 
   .navContainer {
     position: static;
@@ -93,6 +93,6 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 50px;
+    gap: 30px;
   }
 }
