@@ -1,3 +1,11 @@
+.alert.alert {
+  color: var(--highlight-green);
+}
+
+.inputError.inputError {
+  border: 2px solid var(--red-warning);
+}
+
 .optionsRow {
   display: flex;
   justify-content: space-between;

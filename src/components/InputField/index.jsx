@@ -5,6 +5,7 @@ export const InputField = ({
   htmlFor,
   type,
   placeholder,
+  className,
   ...props
 }) => {
   return (
@@ -15,6 +16,7 @@ export const InputField = ({
         name={htmlFor}
         type={type}
         placeholder={placeholder}
+        className={className}
         {...props}
       />
     </div>

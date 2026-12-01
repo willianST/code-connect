@@ -10,31 +10,72 @@ import {
 import { InputField } from "../../components/InputField/index.jsx";
 import { Typography } from "../../components/Typography/index.jsx";
 import { AuthStructure } from "../../components/AuthStructure/index.jsx";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../hooks/userAuth.js";
+import { focusFirstError } from "../../utils/focusFirstError.js";
+import { FieldError } from "../../components/FieldError/index.jsx";
 
 export const LoginPage = () => {
-  const { login } = useAuth();
+  const { login, authMessage, clearAuthMessage } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
+  const [loginError, setLoginError] = useState("");
+
+  const [errors, setErrors] = useState({});
+  const emailRef = useRef(null);
+  const passwordRef = useRef(null);
 
   const navigate = useNavigate();
   const location = useLocation();
 
   const from = location.state?.from || "/";
 
-  const message = location.state?.message;
+  const [routeMessage] = useState(
+    () => location.state?.message || authMessage || "",
+  );
+
+  const alertMessage = loginError || routeMessage;
+
+  useEffect(() => {
+    if (authMessage) {
+      clearAuthMessage();
+    }
+  }, [authMessage, clearAuthMessage]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    setLoginError("");
+
+    const nextErrors = {};
+
+    if (!email.trim()) {
+      nextErrors.email = "Informe o email.";
+    }
+
+    if (!password.trim()) {
+      nextErrors.password = "Digite sua senha.";
+    }
+
+    setErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length > 0) {
+      const refsMap = {
+        email: emailRef,
+        password: passwordRef,
+      };
+
+      focusFirstError({ nextErrors, refsMap });
+      return;
+    }
 
     const result = await login(email, password, remember);
 
     if (result.success) {
       navigate(from, { replace: true });
     } else {
-      console.error("Erro ao fazer login:", result.error);
+      setLoginError(result.error || "Email ou senha incorretos.");
     }
   };
 
@@ -51,30 +92,44 @@ export const LoginPage = () => {
       footerLinkNav="/auth/register"
       footerLinkText="Crie seu cadastro!"
     >
-      {message && (
+      {alertMessage && (
         <Typography variant="span" className={styles.alert}>
-          {message}
+          {alertMessage}
         </Typography>
       )}
       <InputField
         htmlFor="email"
         type="email"
         placeholder="exemplo@123"
+        className={errors.email ? styles.inputError : ""}
+        ref={emailRef}
         value={email}
-        onChange={(e) => setEmail(e.target.value)}
+        onChange={(e) => {
+          setEmail(e.target.value);
+          setErrors((prev) => (prev.email ? { ...prev, email: "" } : prev));
+        }}
       >
         Email
       </InputField>
+      <FieldError message={errors.email} />
 
       <InputField
         htmlFor="password"
         type="password"
         placeholder="*******"
+        className={errors.password ? styles.inputError : ""}
+        ref={passwordRef}
         value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        onChange={(e) => {
+          setPassword(e.target.value);
+          setErrors((prev) =>
+            prev.password ? { ...prev, password: "" } : prev,
+          );
+        }}
       >
         Senha
       </InputField>
+      <FieldError message={errors.password} />
 
       <div className={styles.optionsRow}>
         <label className={styles.checkboxLabel}>

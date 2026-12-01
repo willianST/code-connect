@@ -12,19 +12,36 @@ import { compressImage } from "../../utils/compressImage";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { usePosts } from "../../hooks/usePosts";
 import { IconArrowBack } from "../../components/Icons/IconArrowBack";
+import { focusFirstError } from "../../utils/focusFirstError";
+import { FieldError } from "../../components/FieldError";
 
-export const PublishPage = () => {
-  const { createPost, updatePost } = usePosts();
-  const [imgFile, setImgFile] = useState(null);
-  const [imgName, setImgName] = useState("");
-
+export function PublishPage() {
   const { state } = useLocation();
   const postToEdit = state?.post;
 
-  const [title, setTitle] = useState(() => postToEdit?.title ?? "");
-  const [description, setDescription] = useState(() => postToEdit?.body ?? "");
+  return (
+    <PublishStructure
+      key={postToEdit?.id ?? "new-post"}
+      postToEdit={postToEdit}
+    />
+  );
+}
 
+export const PublishStructure = ({ postToEdit }) => {
+  const { createPost, updatePost } = usePosts();
+  const [imgFile, setImgFile] = useState(null);
+  const [imgName, setImgName] = useState("");
+  const [title, setTitle] = useState(postToEdit?.title ?? "");
+  const [description, setDescription] = useState(postToEdit?.body ?? "");
+  const [markdown, setMarkdown] = useState(postToEdit?.markdown ?? "");
+
+  const [errors, setErrors] = useState({});
+  const titleRef = useRef(null);
+  const descriptionRef = useRef(null);
+  const markdownRef = useRef(null);
+  const imgBoxRef = useRef(null);
   const fileInputRef = useRef(null);
+
   const navigate = useNavigate();
 
   const { id } = useParams();
@@ -40,9 +57,9 @@ export const PublishPage = () => {
 
   useEffect(() => {
     return () => {
-      if (imgFile) URL.revokeObjectURL(imgFile);
+      if (imgPreview) URL.revokeObjectURL(imgPreview);
     };
-  }, [imgFile]);
+  }, [imgPreview]);
 
   const handleButtonClick = () => {
     fileInputRef.current.click();
@@ -56,6 +73,7 @@ export const PublishPage = () => {
       setImgName(file.name);
       const img = await compressImage(file);
       setImgFile(img);
+      setErrors((prev) => (prev.image ? { ...prev, image: "" } : prev));
     } catch (error) {
       console.error("Erro ao processar imagem:", error);
     }
@@ -74,18 +92,54 @@ export const PublishPage = () => {
 
     setTitle("");
     setDescription("");
+    setMarkdown("");
     handleRemoveImage();
+    setErrors({});
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    const nextErrors = {};
+
+    if (!isEditing && !imgFile) {
+      nextErrors.image = "Selecione uma imagem de capa.";
+    }
+
+    if (!title.trim()) {
+      nextErrors.title = "Informe o nome do projeto.";
+    }
+
+    if (!description.trim()) {
+      nextErrors.description = "Escreva uma descrição.";
+    }
+
+    if (!markdown.trim()) {
+      nextErrors.markdown = "Adicione o código ou conteúdo em markdown.";
+    }
+
+    setErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length > 0) {
+      const refsMap = {
+        image: imgBoxRef,
+        title: titleRef,
+        description: descriptionRef,
+        markdown: markdownRef,
+      };
+
+      focusFirstError({ nextErrors, refsMap });
+      return;
+    }
+
+    setErrors({});
+
     if (isEditing) {
       const updated = await updatePost(id, {
-        title,
-        body: description,
-        markdown: description,
+        title: title.trim(),
+        body: description.trim(),
+        markdown: markdown.trim(),
       });
       if (updated) {
         navigate("/profile");
@@ -93,15 +147,10 @@ export const PublishPage = () => {
       return;
     }
 
-    if (!imgFile) {
-      alert("Por favor, selecione uma imagem de capa.");
-      return;
-    }
-
     const formData = new FormData();
-    formData.append("title", title);
-    formData.append("body", description);
-    formData.append("markdown", description);
+    formData.append("title", title.trim());
+    formData.append("body", description.trim());
+    formData.append("markdown", markdown.trim());
     formData.append("image", imgFile);
 
     const success = await createPost(formData);
@@ -115,7 +164,11 @@ export const PublishPage = () => {
     <PageContainer wrapperClassName={styles.wrapperPublish}>
       <form onSubmit={handleSubmit}>
         <FormSection legend="Informações da publicação">
-          <div className={styles.imageContainer}>
+          <div
+            ref={imgBoxRef}
+            className={`${styles.imageContainer} ${errors.image ? styles.inputError : ""}`}
+            tabIndex={-1}
+          >
             {isEditing ? (
               existingImage && (
                 <img
@@ -131,21 +184,23 @@ export const PublishPage = () => {
                 className={styles.previewImage}
               />
             ) : (
-              <div
+              <button
+                type="button"
                 className={styles.placeholderBox}
                 onClick={handleButtonClick}
               >
                 <IconArrowUp />
-              </div>
+              </button>
             )}
           </div>
           <input
-            ref={fileInputRef}
             type="file"
             accept="image/*"
+            ref={fileInputRef}
             onChange={handleImageChange}
             style={{ display: "none" }}
           />
+          <FieldError message={errors.image} />
 
           {imgName && (
             <Typography className={styles.imageName}>
@@ -153,6 +208,7 @@ export const PublishPage = () => {
               <Button
                 variant="remove"
                 type="button"
+                aria-label="Remover imagem"
                 onClick={handleRemoveImage}
               >
                 x
@@ -165,19 +221,51 @@ export const PublishPage = () => {
               htmlFor="name"
               type="text"
               placeholder="React zero to hero"
+              className={errors.title ? styles.inputError : ""}
+              ref={titleRef}
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => {
+                setTitle(e.target.value);
+                setErrors((prev) =>
+                  prev.title ? { ...prev, title: "" } : prev,
+                );
+              }}
             >
               Nome do projeto
             </InputField>
+            <FieldError message={errors.title} />
 
             <label htmlFor="description">Descrição</label>
             <textarea
               id="description"
               value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              ref={descriptionRef}
+              onChange={(e) => {
+                setDescription(e.target.value);
+                setErrors((prev) =>
+                  prev.description ? { ...prev, description: "" } : prev,
+                );
+              }}
               placeholder="Escreva uma descrição..."
+              className={errors.description ? styles.inputError : ""}
             />
+            <FieldError message={errors.description} />
+
+            <label htmlFor="markdown">Código</label>
+            <textarea
+              id="markdown"
+              value={markdown}
+              ref={markdownRef}
+              onChange={(e) => {
+                setMarkdown(e.target.value);
+                setErrors((prev) =>
+                  prev.markdown ? { ...prev, markdown: "" } : prev,
+                );
+              }}
+              placeholder="Digite seu código"
+              className={errors.markdown ? styles.inputError : ""}
+            />
+            <FieldError message={errors.markdown} />
           </div>
         </FormSection>
 
