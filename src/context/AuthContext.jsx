@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useState } from "react";
+import { createContext, useCallback, useState } from "react";
 
 export const AuthContext = createContext(null);
 
@@ -27,6 +27,7 @@ function clearStorage() {
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(getStorageUser);
+  const [authMessage, setAuthMessage] = useState(null);
 
   const register = async (email, password, name, rememberMe = false) => {
     try {
@@ -73,6 +74,7 @@ export const AuthProvider = ({ children }) => {
       const data = await response.json();
 
       clearStorage();
+      setAuthMessage(null);
       const storageType = rememberMe ? localStorage : sessionStorage;
       storageType.setItem("auth_user", JSON.stringify(data.user));
       storageType.setItem("access_token", data.access_token);
@@ -84,16 +86,29 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const logout = () => {
+  const logout = useCallback((message = null) => {
     clearStorage();
     setUser(null);
-  };
+    setAuthMessage(message);
+  }, []);
+
+  const clearAuthMessage = useCallback(() => {
+    setAuthMessage(null);
+  }, []);
 
   const isAuthenticated = !!user;
 
   return (
     <AuthContext.Provider
-      value={{ user, register, login, logout, isAuthenticated }}
+      value={{
+        user,
+        register,
+        login,
+        logout,
+        authMessage,
+        clearAuthMessage,
+        isAuthenticated,
+      }}
     >
       {children}
     </AuthContext.Provider>

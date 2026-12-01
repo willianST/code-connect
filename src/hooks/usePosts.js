@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useAuth } from "./userAuth";
 
 const BASE_URL = "http://localhost:3000";
 
@@ -11,15 +12,24 @@ function getToken() {
 
 export const usePosts = (userId = null) => {
   const [posts, setPosts] = useState([]);
+  const { logout } = useAuth();
 
   useEffect(() => {
     async function fetchPosts() {
       try {
+        const token = getToken();
         const response = await fetch(`${BASE_URL}/blog-posts`, {
-          headers: {
-            Authorization: `Bearer ${getToken()}`,
-          },
+          headers: token
+            ? {
+                Authorization: `Bearer ${token}`,
+              }
+            : {},
         });
+
+        if (response.status === 401) {
+          logout("Sua sessão expirou. Faça login novamente.");
+          return;
+        }
 
         const data = await response.json();
         if (userId) {
@@ -33,17 +43,25 @@ export const usePosts = (userId = null) => {
       }
     }
     fetchPosts();
-  }, [userId]);
+  }, [userId, logout]);
 
   async function createPost(postData) {
     try {
+      const token = getToken();
       const response = await fetch(`${BASE_URL}/blog-posts`, {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${getToken()}`,
-        },
+        headers: token
+          ? {
+              Authorization: `Bearer ${token}`,
+            }
+          : {},
         body: postData,
       });
+
+      if (response.status === 401) {
+        logout("Sua sessão expirou. Faça login novamente.");
+        return;
+      }
 
       if (!response.ok) throw new Error("Erro ao criar post");
 
@@ -58,14 +76,21 @@ export const usePosts = (userId = null) => {
 
   async function updatePost(postId, updateData) {
     try {
+      const token = getToken();
+      const headers = {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      };
       const response = await fetch(`${BASE_URL}/blog-posts/${postId}`, {
         method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${getToken()}`,
-        },
+        headers: headers,
         body: JSON.stringify(updateData),
       });
+
+      if (response.status === 401) {
+        logout("Sua sessão expirou. Faça login novamente.");
+        return;
+      }
 
       if (!response.ok) throw new Error("Erro ao atualizar post");
 
@@ -82,12 +107,20 @@ export const usePosts = (userId = null) => {
 
   async function deletePost(postId) {
     try {
+      const token = getToken();
       const response = await fetch(`${BASE_URL}/blog-posts/${postId}`, {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${getToken()}`,
-        },
+        headers: token
+          ? {
+              Authorization: `Bearer ${token}`,
+            }
+          : {},
       });
+
+      if (response.status === 401) {
+        logout("Sua sessão expirou. Faça login novamente.");
+        return;
+      }
 
       if (!response.ok) throw new Error("Erro ao apagar post");
 
@@ -99,5 +132,17 @@ export const usePosts = (userId = null) => {
     }
   }
 
-  return { posts, createPost, deletePost, updatePost };
+  const getPost = useCallback(async function getPost(slug) {
+    try {
+      const response = await fetch(`${BASE_URL}/blog-posts/slug/${slug}`);
+
+      if (!response.ok) throw new Error("Erro ao entrar no post");
+      return await response.json();
+    } catch (error) {
+      console.error("Erro ao entrar:", error);
+      return null;
+    }
+  }, []);
+
+  return { posts, createPost, deletePost, updatePost, getPost };
 };
