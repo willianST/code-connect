@@ -248,6 +248,7 @@ export const PublishStructure = ({ postToEdit }) => {
               }}
               placeholder="Escreva uma descrição..."
               className={errors.description ? styles.inputError : ""}
+              maxLength={250}
             />
             <FieldError message={errors.description} />
 
@@ -264,6 +265,7 @@ export const PublishStructure = ({ postToEdit }) => {
               }}
               placeholder="Digite seu código"
               className={errors.markdown ? styles.inputError : ""}
+              maxLength={5000}
             />
             <FieldError message={errors.markdown} />
           </div>

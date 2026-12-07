@@ -5,21 +5,34 @@ import { IconComment } from "../Icons/IconComment";
 import { useState } from "react";
 import { Button } from "../Button";
 import { IconEllipsisMenu } from "../Icons/IconEllipsisMenu";
+import { Link } from "react-router";
 
-export const Card = ({ post, onDelete, onEdit }) => {
+export const Card = ({ post, onDelete, onEdit, isDetailsPage = false }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const hasActions = Boolean(onDelete || onEdit);
 
   return (
     <section className={styles.cardContainer}>
       <header className={styles.header}>
-        <figure className={styles.figure}>
+        <figure
+          className={styles.figure}
+        >
           <img src={post.cover} alt={post.title} />
         </figure>
       </header>
       <main className={styles.cardContent}>
-        <Typography variant="h3">{post.title}</Typography>
-        <Typography>{post.body}</Typography>
+        <Typography variant="h3">
+          {isDetailsPage ? (
+            post.title
+          ) : (
+            <Link to={`/details/${post.slug}`}>{post.title}</Link>
+          )}
+        </Typography>
+        <Typography
+          className={`${!isDetailsPage ? styles.descriptionClamped : ""}`}
+        >
+          {post.body}
+        </Typography>
         <footer className={styles.cardFooter}>
           <div className={styles.cardActions}>
             <button className={styles.actionBtn}>
