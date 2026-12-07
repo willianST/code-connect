@@ -1,0 +1,55 @@
+.wrapperDetails {
+  align-items: normal;
+}
+
+.containerDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 24px;
+  width: 100%;
+}
+
+.markdownCard {
+  background-color: var(--dark-gray);
+  padding: 16px;
+  color: var(--offwhite);
+}
+
+.commentContainer {
+  background-color: var(--medium-gray);
+  padding: 16px;
+  margin-top: 40px;
+}
+
+.text {
+  color: var(--dark-gray);
+}
+
+.commentItem {
+  padding: 16px 0;
+  display: grid;
+  gap: 5px;
+}
+
+.commentItem:not(:last-child) {
+  border-bottom: 1px solid var(--graphite);
+}
+
+.cardAuthor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.commentImg {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}

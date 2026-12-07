@@ -7,9 +7,11 @@ import { AboutPage } from "../pages/about-us/AboutPage";
 import { FeedPage } from "../pages/feed/FeedPage";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { useAuth } from "../hooks/userAuth";
+import { DetailsPage } from "../pages/Details/DetailsPage";
 
 export const AppRouter = () => {
   const { isAuthenticated } = useAuth();
+
   return (
     <BrowserRouter>
       <Routes>
@@ -23,6 +25,8 @@ export const AppRouter = () => {
           <Route path="/publish" element={<PublishPage />} />
           <Route path="/publish/:id" element={<PublishPage />} />
         </Route>
+
+        <Route path="/details/:slug" element={<DetailsPage />} />
 
         <Route path="/" element={<FeedPage />} />
         <Route path="/about" element={<AboutPage />} />
