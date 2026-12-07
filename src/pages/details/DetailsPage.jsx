@@ -5,13 +5,16 @@ import { usePosts } from "../../hooks/usePosts";
 import { Typography } from "../../components/Typography";
 import { Card } from "../../components/Card";
 import { PageContainer } from "../../components/PageContainer";
+import Markdown from "react-markdown";
 
 export const DetailsPage = () => {
   const { getPost } = usePosts();
   const { slug } = useParams();
 
   const [post, setPost] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedSlug, setLoadingSlug] = useState(null);
+
+  const isLoading = Boolean(slug) && loadedSlug !== slug;
 
   useEffect(() => {
     if (!slug) return;
@@ -19,11 +22,18 @@ export const DetailsPage = () => {
     let active = true;
 
     async function loadPost() {
-      const data = await getPost(slug);
+      try {
+        const data = await getPost(slug);
 
-      if (active) {
-        setPost(data);
-        setLoading(false);
+        if (active) {
+          setPost(data);
+          setLoadingSlug(slug);
+        }
+      } catch {
+        if (active) {
+          setPost(null);
+          setLoadingSlug(slug);
+        }
       }
     }
     loadPost();
@@ -33,10 +43,8 @@ export const DetailsPage = () => {
     };
   }, [getPost, slug]);
 
-  if (loading) return <Typography>Carregando post...</Typography>;
+  if (isLoading) return <Typography>Carregando post...</Typography>;
   if (!post) return <Typography>Post não encontrado.</Typography>;
-
-  console.log(post.markdown);
 
   return (
     <PageContainer wrapperClassName={styles.wrapperDetails}>
@@ -44,7 +52,7 @@ export const DetailsPage = () => {
       <div className={styles.container}>
         <Typography variant="h3">Código:</Typography>
         <div className={styles.markdownCard}>
-          <div>{post.markdown}</div>
+          <Markdown>{post.markdown}</Markdown>
         </div>
 
         <div className={styles.commentContainer}>
@@ -58,7 +66,7 @@ export const DetailsPage = () => {
                   <div className={styles.cardAuthor}>
                     <img
                       src={comment.author?.avatar}
-                      alt={comment.author?.name}
+                      alt={comment.author?.name || "Avatar do autor"}
                       className={styles.commentImg}
                     />
                     <Typography variant="h4" className={styles.text}>
