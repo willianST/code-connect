@@ -5,6 +5,7 @@ import { usePosts } from "../../hooks/usePosts";
 import { Typography } from "../../components/Typography";
 import { Card } from "../../components/Card";
 import { PageContainer } from "../../components/PageContainer";
+import { LoadingState } from "../../components/LoadingState";
 import Markdown from "react-markdown";
 
 export const DetailsPage = () => {
@@ -37,15 +38,13 @@ export const DetailsPage = () => {
       }
     }
     loadPost();
-
     return () => {
       active = false;
     };
   }, [getPost, slug]);
 
-  if (isLoading) return <Typography>Carregando post...</Typography>;
-  if (!post) return <Typography>Post não encontrado.</Typography>;
-
+  if (isLoading) return <LoadingState>Carregando post...</LoadingState>;
+  if (!post) return <LoadingState>Post não encontrado.</LoadingState>;
   return (
     <PageContainer wrapperClassName={styles.wrapperDetails}>
       <Card post={post} isDetailsPage />

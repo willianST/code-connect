@@ -17,6 +17,7 @@ export const AuthStructure = ({
   title,
   subTitle,
   onSubmit,
+  isSubmitting,
   children,
   legend,
   footerPromptText,
@@ -46,11 +47,16 @@ export const AuthStructure = ({
             <Typography variant="h3">{subTitle}</Typography>
           </div>
 
-          <form onSubmit={onSubmit}>
+          <form onSubmit={onSubmit} noValidate>
             <FormSection className={styles.fieldset} legend={legend}>
               {children}
-              <Button variant="glowGreen" type="submit">
-                Login
+              <Button
+                variant="glowGreen"
+                type="submit"
+                disabled={isSubmitting}
+                aria-busy={isSubmitting}
+              >
+                {isSubmitting ? "Entrando..." : "Login"}
                 <IconArrowFoward />
               </Button>
             </FormSection>

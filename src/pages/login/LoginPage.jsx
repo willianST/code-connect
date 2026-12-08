@@ -21,6 +21,7 @@ export const LoginPage = () => {
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
   const [loginError, setLoginError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [errors, setErrors] = useState({});
   const emailRef = useRef(null);
@@ -45,6 +46,7 @@ export const LoginPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     setLoginError("");
 
@@ -70,12 +72,19 @@ export const LoginPage = () => {
       return;
     }
 
-    const result = await login(email, password, remember);
+    setIsSubmitting(true);
+    try {
+      const result = await login(email, password, remember);
 
-    if (result.success) {
-      navigate(from, { replace: true });
-    } else {
-      setLoginError(result.error || "Email ou senha incorretos.");
+      if (result?.success) {
+        navigate(from, { replace: true });
+      } else {
+        setLoginError(result.error || "Email ou senha incorretos.");
+      }
+    } catch {
+      setLoginError("Erro ao tentar entrar. Tente novamente.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -87,6 +96,7 @@ export const LoginPage = () => {
       title="Login"
       subTitle="Boas-vindas! Faça seu login."
       onSubmit={handleSubmit}
+      isSubmitting={isSubmitting}
       legend="Informações de usuário"
       footerPromptText="Ainda não tem conta?"
       footerLinkNav="/auth/register"

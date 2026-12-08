@@ -7,16 +7,33 @@ import { Button } from "../Button";
 import { IconEllipsisMenu } from "../Icons/IconEllipsisMenu";
 import { Link } from "react-router";
 
-export const Card = ({ post, onDelete, onEdit, isDetailsPage = false }) => {
+export const Card = ({
+  post,
+  onDelete,
+  onEdit,
+  isDetailsPage = false,
+  loadingDelete,
+}) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const hasActions = Boolean(onDelete || onEdit);
+
+  const handleEdit = () => {
+    setMenuOpen(false);
+    onEdit(post);
+  };
+
+  const handleDelete = async () => {
+    try {
+      await onDelete(post.id);
+    } finally {
+      setMenuOpen(false);
+    }
+  };
 
   return (
     <section className={styles.cardContainer}>
       <header className={styles.header}>
-        <figure
-          className={styles.figure}
-        >
+        <figure className={styles.figure}>
           <img src={post.cover} alt={post.title} />
         </figure>
       </header>
@@ -58,26 +75,20 @@ export const Card = ({ post, onDelete, onEdit, isDetailsPage = false }) => {
 
               {menuOpen && (
                 <div className={styles.menu} role="menu">
-                  <Button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      onEdit(post);
-                    }}
-                  >
+                  <Button type="button" role="menuitem" onClick={handleEdit}>
                     <Typography variant="span">Atualizar</Typography>
                   </Button>
                   {onDelete && (
                     <Button
                       type="button"
                       role="menuitem"
-                      onClick={() => {
-                        setMenuOpen(false);
-                        onDelete(post.id);
-                      }}
+                      disabled={loadingDelete}
+                      aria-busy={loadingDelete}
+                      onClick={handleDelete}
                     >
-                      <Typography variant="span">Apagar</Typography>
+                      <Typography variant="span">
+                        {loadingDelete ? "Apagando..." : "Apagar"}
+                      </Typography>
                     </Button>
                   )}
                 </div>

@@ -18,6 +18,7 @@ export const RegisterPage = () => {
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
   const [registerError, setRegisterError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [errors, setErrors] = useState({});
   const nameRef = useRef(null);
@@ -28,6 +29,7 @@ export const RegisterPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     setRegisterError("");
 
@@ -58,13 +60,21 @@ export const RegisterPage = () => {
       return;
     }
 
-    const result = await register(email, password, name, remember);
+    setIsSubmitting(true);
+    try {
+      const result = await register(email, password, name, remember);
 
-    if (result.success) {
-      console.log("Registro feito com sucesso!", result.data);
-      navigate("/", { replace: true });
-    } else {
-      setRegisterError(result.error || "Não foi possível concluir o cadastro.");
+      if (result?.success) {
+        navigate("/", { replace: true });
+      } else {
+        setRegisterError(
+          result?.error || "Não foi possível concluir o cadastro.",
+        );
+      }
+    } catch {
+      setRegisterError("Erro ao tentar se registrar. Tente novamente");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -76,6 +86,7 @@ export const RegisterPage = () => {
       title="Cadastro"
       subTitle="Olá! Preencha seus dados."
       onSubmit={handleSubmit}
+      isSubmitting={isSubmitting}
       legend="Informações para criar conta"
       footerPromptText="Já tem conta?"
       footerLinkNav="/auth/login"

@@ -34,6 +34,7 @@ export const PublishStructure = ({ postToEdit }) => {
   const [title, setTitle] = useState(postToEdit?.title ?? "");
   const [description, setDescription] = useState(postToEdit?.body ?? "");
   const [markdown, setMarkdown] = useState(postToEdit?.markdown ?? "");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [errors, setErrors] = useState({});
   const titleRef = useRef(null);
@@ -101,6 +102,8 @@ export const PublishStructure = ({ postToEdit }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (isSubmitting) return;
+
     const nextErrors = {};
 
     if (!isEditing && !imgFile) {
@@ -135,28 +138,33 @@ export const PublishStructure = ({ postToEdit }) => {
 
     setErrors({});
 
-    if (isEditing) {
-      const updated = await updatePost(id, {
-        title: title.trim(),
-        body: description.trim(),
-        markdown: markdown.trim(),
-      });
-      if (updated) {
+    setIsSubmitting(true);
+    try {
+      if (isEditing) {
+        const updated = await updatePost(id, {
+          title: title.trim(),
+          body: description.trim(),
+          markdown: markdown.trim(),
+        });
+        if (updated) {
+          navigate("/profile");
+        }
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("title", title.trim());
+      formData.append("body", description.trim());
+      formData.append("markdown", markdown.trim());
+      formData.append("image", imgFile);
+
+      const success = await createPost(formData);
+
+      if (success) {
         navigate("/profile");
       }
-      return;
-    }
-
-    const formData = new FormData();
-    formData.append("title", title.trim());
-    formData.append("body", description.trim());
-    formData.append("markdown", markdown.trim());
-    formData.append("image", imgFile);
-
-    const success = await createPost(formData);
-
-    if (success) {
-      navigate("/profile");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -272,12 +280,28 @@ export const PublishStructure = ({ postToEdit }) => {
         </FormSection>
 
         <div className={styles.buttonGroup}>
-          <Button variant="outlineRed" type="button" onClick={handleDiscard}>
+          <Button
+            variant="outlineRed"
+            type="button"
+            onClick={handleDiscard}
+            disabled={isSubmitting}
+          >
             {isEditing ? "Voltar" : "Descartar"}
             {isEditing ? <IconArrowBack /> : <IconTrash />}
           </Button>
-          <Button variant="outlineGreen" type="submit">
-            {isEditing ? "Atualizar" : "Publicar"}
+          <Button
+            variant="outlineGreen"
+            type="submit"
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
+          >
+            {isSubmitting
+              ? isEditing
+                ? "Salvando..."
+                : "Publicando..."
+              : isEditing
+                ? "Atualizar"
+                : "Publicar"}
             <IconPublish />
           </Button>
         </div>

@@ -12,9 +12,12 @@ function getToken() {
 
 export const usePosts = (userId = null) => {
   const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const { logout } = useAuth();
 
   useEffect(() => {
+    let active = true;
+
     async function fetchPosts() {
       try {
         const token = getToken();
@@ -30,8 +33,9 @@ export const usePosts = (userId = null) => {
           logout("Sua sessão expirou. Faça login novamente.");
           return;
         }
-
         const data = await response.json();
+        if (!active) return;
+
         if (userId) {
           const userPosts = data.filter((post) => post.author?.id === userId);
           setPosts(userPosts);
@@ -40,9 +44,17 @@ export const usePosts = (userId = null) => {
         }
       } catch (error) {
         console.error("Erro ao buscar posts:", error);
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
       }
     }
     fetchPosts();
+
+    return () => {
+      active = false;
+    };
   }, [userId, logout]);
 
   async function createPost(postData) {
@@ -144,5 +156,5 @@ export const usePosts = (userId = null) => {
     }
   }, []);
 
-  return { posts, createPost, deletePost, updatePost, getPost };
+  return { posts, loading, createPost, deletePost, updatePost, getPost };
 };
