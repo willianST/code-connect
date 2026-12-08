@@ -5,7 +5,9 @@ import { IconComment } from "../Icons/IconComment";
 import { useState } from "react";
 import { Button } from "../Button";
 import { IconEllipsisMenu } from "../Icons/IconEllipsisMenu";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
+import { usePosts } from "../../hooks/usePosts";
+import { useAuth } from "../../hooks/userAuth";
 
 export const Card = ({
   post,
@@ -14,8 +16,15 @@ export const Card = ({
   isDetailsPage = false,
   loadingDelete,
 }) => {
+  const { addLikes } = usePosts();
+  const { isAuthenticated } = useAuth();
+  const [likes, setLikes] = useState(post.likes);
+  const [isLiking, setIsLiking] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const hasActions = Boolean(onDelete || onEdit);
+
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const handleEdit = () => {
     setMenuOpen(false);
@@ -27,6 +36,33 @@ export const Card = ({
       await onDelete(post.id);
     } finally {
       setMenuOpen(false);
+    }
+  };
+
+  const handleLike = async () => {
+    if (isLiking) return;
+
+    if (!isAuthenticated) {
+      navigate("/auth/login", {
+        state: {
+          from: location.pathname,
+          message: "Faça login para curtir posts.",
+        },
+      });
+      return;
+    }
+
+    setIsLiking(true);
+    try {
+      const updatedPost = await addLikes(post.id);
+
+      if (updatedPost && typeof updatedPost.likes === "number") {
+        setLikes(updatedPost.likes);
+      } else if (updatedPost) {
+        setLikes((prev) => prev + 1);
+      }
+    } finally {
+      setIsLiking(false);
     }
   };
 
@@ -52,11 +88,16 @@ export const Card = ({
         </Typography>
         <footer className={styles.cardFooter}>
           <div className={styles.cardActions}>
-            <button className={styles.actionBtn}>
+            <button
+              type="button"
+              className={styles.actionBtn}
+              onClick={handleLike}
+              disabled={isLiking}
+            >
               <IconCode />
-              <span>{post.likes}</span>
+              <span>{likes}</span>
             </button>
-            <button className={styles.actionBtn}>
+            <button type="button" className={styles.actionBtn}>
               <IconComment />
               <span>{post.comments?.length}</span>
             </button>
@@ -97,11 +138,11 @@ export const Card = ({
           ) : (
             <div className={styles.cardAuthor}>
               <img
-                src={post.author.avatar}
+                src={post.author?.avatar}
                 alt=""
                 className={styles.authorImg}
               />
-              <Typography>{post.author.name}</Typography>
+              <Typography>{post.author?.name}</Typography>
             </div>
           )}
         </footer>

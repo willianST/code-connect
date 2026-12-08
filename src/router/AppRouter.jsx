@@ -27,8 +27,8 @@ export const AppRouter = () => {
         </Route>
 
         <Route path="/details/:slug" element={<DetailsPage />} />
-
         <Route path="/" element={<FeedPage />} />
+
         <Route path="/about" element={<AboutPage />} />
       </Routes>
     </BrowserRouter>

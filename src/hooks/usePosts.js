@@ -144,6 +144,35 @@ export const usePosts = (userId = null) => {
     }
   }
 
+  async function addLikes(postId) {
+    try {
+      const token = getToken();
+      const response = await fetch(`${BASE_URL}/blog-posts/${postId}/like`, {
+        method: "POST",
+        headers: token
+          ? {
+              Authorization: `Bearer ${token}`,
+            }
+          : {},
+      });
+
+      if (response.status === 401) {
+        logout("Sua sessão expirou. Faça login novamente.");
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(`Erro ao dar like (status ${response.status})`);
+      }
+
+      const updatedPost = await response.json();
+      return updatedPost;
+    } catch (error) {
+      console.error("Erro ao dar like:", error);
+      return null;
+    }
+  }
+
   const getPost = useCallback(async function getPost(slug) {
     try {
       const response = await fetch(`${BASE_URL}/blog-posts/slug/${slug}`);
@@ -156,5 +185,13 @@ export const usePosts = (userId = null) => {
     }
   }, []);
 
-  return { posts, loading, createPost, deletePost, updatePost, getPost };
+  return {
+    posts,
+    loading,
+    createPost,
+    deletePost,
+    updatePost,
+    addLikes,
+    getPost,
+  };
 };
