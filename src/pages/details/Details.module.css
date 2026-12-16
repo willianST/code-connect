@@ -2,11 +2,6 @@
   align-items: normal;
 }
 
-.containerDetails {
-  display: flex;
-  flex-direction: column;
-}
-
 .container {
   display: flex;
   flex-direction: column;
@@ -19,6 +14,7 @@
   background-color: var(--dark-gray);
   padding: 16px;
   color: var(--offwhite);
+  overflow-x: auto;
 }
 
 .commentContainer {
@@ -29,6 +25,38 @@
 
 .text {
   color: var(--dark-gray);
+}
+
+.commentText {
+  width: 100%;
+  background-color: var(--offwhite);
+  margin-top: 10px;
+  border-radius: 4px;
+  padding: 8px 16px;
+  color: var(--dark-gray);
+  font-size: 15px;
+  outline: none;
+  border: 2px solid transparent;
+  resize: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dark-gray) transparent;
+}
+
+.commentText:hover,
+.commentText:focus {
+  scrollbar-color: var(--dark-gray) var(--offwhite);
+}
+
+.commentText:focus {
+  border-color: var(--highlight-green);
+}
+
+.commentText::placeholder {
+  color: var(--dark-gray);
+}
+
+.commentButton {
+  margin: 5px auto 0;
 }
 
 .commentItem {
@@ -45,6 +73,15 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+}
+
+.authorName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
 }
 
 .commentImg {
@@ -52,4 +89,64 @@
   height: 28px;
   border-radius: 50%;
   object-fit: cover;
+}
+
+.actionsMenu {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  flex-direction: row-reverse;
+}
+
+.actionsMenu button {
+  border: none;
+  padding: 0;
+  color: var(--dark-gray);
+  margin-left: 10px;
+}
+
+.actionsMenu button:hover {
+  color: var(--offwhite);
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.menu span {
+  color: var(--dark-gray);
+}
+
+.menu span:hover {
+  color: var(--offwhite);
+}
+
+.editButtonContainer {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.editButton {
+  padding: 6px 8px;
+}
+
+.editButton p {
+  color: var(--dark-gray);
+}
+
+.editButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* TABLET */
+@media (min-width: 648px) {
+  .commentButton {
+    margin: 5px 0 0;
+  }
 }
