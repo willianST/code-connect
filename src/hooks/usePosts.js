@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "./useAuth";
-
-const BASE_URL = "http://localhost:3000";
+import { API_BASE_URL } from "../config/api";
 
 function getToken() {
   return (
@@ -21,7 +20,7 @@ export const usePosts = (userId = null) => {
     async function fetchPosts() {
       try {
         const token = getToken();
-        const response = await fetch(`${BASE_URL}/blog-posts`, {
+        const response = await fetch(`${API_BASE_URL}/blog-posts`, {
           headers: token
             ? {
                 Authorization: `Bearer ${token}`,
@@ -60,7 +59,7 @@ export const usePosts = (userId = null) => {
   async function createPost(postData) {
     try {
       const token = getToken();
-      const response = await fetch(`${BASE_URL}/blog-posts`, {
+      const response = await fetch(`${API_BASE_URL}/blog-posts`, {
         method: "POST",
         headers: token
           ? {
@@ -93,7 +92,7 @@ export const usePosts = (userId = null) => {
         "Content-Type": "application/json",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       };
-      const response = await fetch(`${BASE_URL}/blog-posts/${postId}`, {
+      const response = await fetch(`${API_BASE_URL}/blog-posts/${postId}`, {
         method: "PATCH",
         headers: headers,
         body: JSON.stringify(updateData),
@@ -120,7 +119,7 @@ export const usePosts = (userId = null) => {
   async function deletePost(postId) {
     try {
       const token = getToken();
-      const response = await fetch(`${BASE_URL}/blog-posts/${postId}`, {
+      const response = await fetch(`${API_BASE_URL}/blog-posts/${postId}`, {
         method: "DELETE",
         headers: token
           ? {
@@ -147,14 +146,17 @@ export const usePosts = (userId = null) => {
   async function addLikes(postId) {
     try {
       const token = getToken();
-      const response = await fetch(`${BASE_URL}/blog-posts/${postId}/like`, {
-        method: "POST",
-        headers: token
-          ? {
-              Authorization: `Bearer ${token}`,
-            }
-          : {},
-      });
+      const response = await fetch(
+        `${API_BASE_URL}/blog-posts/${postId}/like`,
+        {
+          method: "POST",
+          headers: token
+            ? {
+                Authorization: `Bearer ${token}`,
+              }
+            : {},
+        },
+      );
 
       if (response.status === 401) {
         logout("Sua sessão expirou. Faça login novamente.");
@@ -175,7 +177,7 @@ export const usePosts = (userId = null) => {
 
   const getPost = useCallback(async function getPost(slug) {
     try {
-      const response = await fetch(`${BASE_URL}/blog-posts/slug/${slug}`);
+      const response = await fetch(`${API_BASE_URL}/blog-posts/slug/${slug}`);
 
       if (!response.ok) throw new Error("Erro ao entrar no post");
       return await response.json();

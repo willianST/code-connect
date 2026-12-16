@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "./useAuth";
-
-const BASE_URL = "http://localhost:3000";
+import { API_BASE_URL } from "../config/api";
 
 function getToken() {
   return (
@@ -27,9 +26,12 @@ export const useComments = (commentId, enabled = true) => {
       setLoading(true);
       try {
         const token = getToken();
-        const response = await fetch(`${BASE_URL}/comments/post/${commentId}`, {
-          headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-        });
+        const response = await fetch(
+          `${API_BASE_URL}/comments/post/${commentId}`,
+          {
+            headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+          },
+        );
 
         if (response.status === 401) {
           logout("Sua sessão expirou. Faça login novamente.");
@@ -73,11 +75,14 @@ export const useComments = (commentId, enabled = true) => {
         "Content-Type": "application/json",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       };
-      const response = await fetch(`${BASE_URL}/comments/post/${commentId}`, {
-        method: "POST",
-        headers: headers,
-        body: JSON.stringify({ text: trimmed }),
-      });
+      const response = await fetch(
+        `${API_BASE_URL}/comments/post/${commentId}`,
+        {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify({ text: trimmed }),
+        },
+      );
 
       if (response.status === 401) {
         logout("Sua sessão expirou. Faça login novamente.");
@@ -104,7 +109,7 @@ export const useComments = (commentId, enabled = true) => {
         "Content-Type": "application/json",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       };
-      const response = await fetch(`${BASE_URL}/comments/${commentId}`, {
+      const response = await fetch(`${API_BASE_URL}/comments/${commentId}`, {
         method: "PATCH",
         headers: headers,
         body: JSON.stringify(updateData),
@@ -133,7 +138,7 @@ export const useComments = (commentId, enabled = true) => {
   async function deleteComment(commentId) {
     try {
       const token = getToken();
-      const response = await fetch(`${BASE_URL}/comments/${commentId}`, {
+      const response = await fetch(`${API_BASE_URL}/comments/${commentId}`, {
         method: "DELETE",
         headers: token
           ? {
