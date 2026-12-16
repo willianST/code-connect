@@ -89,12 +89,12 @@
 
 textarea {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+  scrollbar-color: var(--offwhite) transparent;
 }
 
 textarea:hover,
 textarea:focus {
-  scrollbar-color: rgba(255, 255, 255, 0.45) rgba(0, 0, 0, 0.15);
+  scrollbar-color: var(--offwhite) var(--medium-gray);
 }
 
 textarea.inputError,

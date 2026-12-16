@@ -6,8 +6,8 @@ import { ProfilePage } from "../pages/profile/ProfilePage";
 import { AboutPage } from "../pages/about-us/AboutPage";
 import { FeedPage } from "../pages/feed/FeedPage";
 import { ProtectedRoute } from "./ProtectedRoute";
-import { useAuth } from "../hooks/userAuth";
-import { DetailsPage } from "../pages/Details/DetailsPage";
+import { useAuth } from "../hooks/useAuth";
+import { DetailsPage } from "../pages/details/DetailsPage";
 
 export const AppRouter = () => {
   const { isAuthenticated } = useAuth();

@@ -7,7 +7,7 @@ import { Button } from "../Button";
 import { IconEllipsisMenu } from "../Icons/IconEllipsisMenu";
 import { Link, useLocation, useNavigate } from "react-router";
 import { usePosts } from "../../hooks/usePosts";
-import { useAuth } from "../../hooks/userAuth";
+import { useAuth } from "../../hooks/useAuth";
 
 export const Card = ({
   post,
@@ -83,6 +83,7 @@ export const Card = ({
         </Typography>
         <Typography
           className={`${!isDetailsPage ? styles.descriptionClamped : ""}`}
+          title={post.body}
         >
           {post.body}
         </Typography>

@@ -2,7 +2,7 @@ import styles from "./Profile.module.css";
 import { PageContainer } from "../../components/PageContainer";
 import { CardList } from "../../components/CardList";
 import { ProfileHeader } from "../../components/ProfileHeader";
-import { useAuth } from "../../hooks/userAuth";
+import { useAuth } from "../../hooks/useAuth";
 import { usePosts } from "../../hooks/usePosts";
 import { useNavigate } from "react-router";
 import { useState } from "react";

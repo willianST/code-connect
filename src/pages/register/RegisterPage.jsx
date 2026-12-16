@@ -5,7 +5,7 @@ import heroD from "../../assets/heroD-register.png";
 import { AuthStructure } from "../../components/AuthStructure";
 import { InputField } from "../../components/InputField";
 import { Typography } from "../../components/Typography";
-import { useAuth } from "../../hooks/userAuth";
+import { useAuth } from "../../hooks/useAuth";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { focusFirstError } from "../../utils/focusFirstError";

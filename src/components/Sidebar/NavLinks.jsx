@@ -4,7 +4,7 @@ import { IconFeed } from "../Icons/IconFeed";
 import { IconInfo } from "../Icons/IconInfo";
 import { IconLogin } from "../Icons/IconLogin";
 import { NavLink as RouterNavLink, useNavigate } from "react-router";
-import { useAuth } from "../../hooks/userAuth";
+import { useAuth } from "../../hooks/useAuth";
 
 export const NavLinks = () => {
   const { user, logout } = useAuth();

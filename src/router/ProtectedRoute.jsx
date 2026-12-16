@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from "react-router";
-import { useAuth } from "../hooks/userAuth";
+import { useAuth } from "../hooks/useAuth";
 
 export const ProtectedRoute = ({ isAuthenticated }) => {
   const location = useLocation();

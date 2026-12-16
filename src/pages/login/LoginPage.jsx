@@ -11,7 +11,7 @@ import { InputField } from "../../components/InputField/index.jsx";
 import { Typography } from "../../components/Typography/index.jsx";
 import { AuthStructure } from "../../components/AuthStructure/index.jsx";
 import { useEffect, useRef, useState } from "react";
-import { useAuth } from "../../hooks/userAuth.js";
+import { useAuth } from "../../hooks/useAuth.js";
 import { focusFirstError } from "../../utils/focusFirstError.js";
 import { FieldError } from "../../components/FieldError/index.jsx";
 

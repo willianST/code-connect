@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { useAuth } from "./userAuth";
+import { useAuth } from "./useAuth";
 
 const BASE_URL = "http://localhost:3000";
 
@@ -31,7 +31,7 @@ export const usePosts = (userId = null) => {
 
         if (response.status === 401) {
           logout("Sua sessão expirou. Faça login novamente.");
-          return;
+          return false;
         }
         const data = await response.json();
         if (!active) return;
@@ -72,7 +72,7 @@ export const usePosts = (userId = null) => {
 
       if (response.status === 401) {
         logout("Sua sessão expirou. Faça login novamente.");
-        return;
+        return false;
       }
 
       if (!response.ok) throw new Error("Erro ao criar post");
@@ -101,7 +101,7 @@ export const usePosts = (userId = null) => {
 
       if (response.status === 401) {
         logout("Sua sessão expirou. Faça login novamente.");
-        return;
+        return false;
       }
 
       if (!response.ok) throw new Error("Erro ao atualizar post");
@@ -131,7 +131,7 @@ export const usePosts = (userId = null) => {
 
       if (response.status === 401) {
         logout("Sua sessão expirou. Faça login novamente.");
-        return;
+        return false;
       }
 
       if (!response.ok) throw new Error("Erro ao apagar post");
@@ -158,7 +158,7 @@ export const usePosts = (userId = null) => {
 
       if (response.status === 401) {
         logout("Sua sessão expirou. Faça login novamente.");
-        return;
+        return false;
       }
 
       if (!response.ok) {
