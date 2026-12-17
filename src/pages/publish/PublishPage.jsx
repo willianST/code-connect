@@ -9,20 +9,87 @@ import { FormSection } from "../../components/FormSection";
 import { InputField } from "../../components/InputField";
 import { PageContainer } from "../../components/PageContainer";
 import { compressImage } from "../../utils/compressImage";
-import { useLocation, useNavigate, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { usePosts } from "../../hooks/usePosts";
 import { IconArrowBack } from "../../components/Icons/IconArrowBack";
 import { focusFirstError } from "../../utils/focusFirstError";
 import { FieldError } from "../../components/FieldError";
+import { API_BASE_URL } from "../../config/api";
+import { LoadingState } from "../../components/LoadingState";
 
 export function PublishPage() {
+  const { id } = useParams();
   const { state } = useLocation();
-  const postToEdit = state?.post;
+  const isEditing = Boolean(id);
+
+  const statePost =
+    isEditing && String(state?.post?.id) === id ? state.post : null;
+
+  const [fetchedPost, setFetchedPost] = useState(null);
+  const [fetchedForId, setFetchedForId] = useState(null);
+  const [error, setError] = useState("");
+
+  const needsFetch = isEditing && !statePost && fetchedForId !== id;
+
+  useEffect(() => {
+    if (!needsFetch) return;
+
+    let active = true;
+
+    async function fetchPostById() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/blog-posts/${id}`);
+        if (!response.ok) {
+          throw new Error(
+            response.status === 404
+              ? "Publicação não encontrada."
+              : "Não foi possível carregar a publicação.",
+          );
+        }
+
+        const data = await response.json();
+
+        if (active) {
+          setFetchedPost(data);
+          setFetchedForId(id);
+        }
+      } catch (error) {
+        if (active) {
+          setError(error.message || "Erro ao carregar a publicação.");
+          setFetchedForId(id);
+        }
+      }
+    }
+    fetchPostById();
+
+    return () => {
+      active = false;
+    };
+  }, [id, needsFetch]);
+
+  const activePost = !isEditing
+    ? null
+    : (statePost ?? (fetchedForId === id ? fetchedPost : null));
+
+  if (needsFetch) {
+    return <LoadingState>Carregando publicação...</LoadingState>;
+  }
+
+  if (isEditing && error) {
+    return (
+      <div>
+        <Typography variant="h2" className={styles.errorMessage}>
+          {error}
+        </Typography>
+        <Link to="/profile">Voltar para o perfil</Link>
+      </div>
+    );
+  }
 
   return (
     <PublishStructure
-      key={postToEdit?.id ?? "new-post"}
-      postToEdit={postToEdit}
+      key={isEditing ? `edit-${id}-${activePost?.id ?? "ready"}` : "new-post"}
+      postToEdit={activePost}
     />
   );
 }
