@@ -7,6 +7,7 @@ import { usePosts } from "../../hooks/usePosts";
 import { useNavigate } from "react-router";
 import { useState } from "react";
 import { LoadingState } from "../../components/LoadingState";
+import { EmptyState } from "../../components/EmptyState";
 
 export const ProfilePage = () => {
   const { user } = useAuth();
@@ -35,6 +36,16 @@ export const ProfilePage = () => {
     navigate(`/publish/${post.id}`, { state: { post } });
   };
 
+  if (!loading && posts.length === 0) {
+    return (
+      <EmptyState
+        message="Nenhum post encontrado."
+        actionLabel="Publicar primeiro post"
+        actionTo="/publish"
+      />
+    );
+  }
+
   if (loading) return <LoadingState>Carregando posts...</LoadingState>;
   return (
     <PageContainer>
@@ -50,12 +61,20 @@ export const ProfilePage = () => {
         </nav>
       </section>
 
-      <CardList
-        posts={posts}
-        onDelete={handleDeletePost}
-        onEdit={handleEditPost}
-        loadingDelete={loadingDelete}
-      />
+      {posts.length === 0 ? (
+        <EmptyState
+          message="Você ainda não publicou nenhum post."
+          actionLabel="Publicar primeiro post"
+          actionTo="/publish"
+        />
+      ) : (
+        <CardList
+          posts={posts}
+          onDelete={handleDeletePost}
+          onEdit={handleEditPost}
+          loadingDelete={loadingDelete}
+        />
+      )}
     </PageContainer>
   );
 };
