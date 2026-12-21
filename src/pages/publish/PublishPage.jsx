@@ -263,8 +263,9 @@ export const PublishStructure = ({ postToEdit }) => {
                 type="button"
                 className={styles.placeholderBox}
                 onClick={handleButtonClick}
+                aria-label="Selecionar imagem de capa"
               >
-                <IconArrowUp />
+                <IconArrowUp aria-hidden="true" />
               </button>
             )}
           </div>
@@ -354,7 +355,11 @@ export const PublishStructure = ({ postToEdit }) => {
             disabled={isSubmitting}
           >
             {isEditing ? "Voltar" : "Descartar"}
-            {isEditing ? <IconArrowBack /> : <IconTrash />}
+            {isEditing ? (
+              <IconArrowBack aria-hidden="true" />
+            ) : (
+              <IconTrash aria-hidden="true" />
+            )}
           </Button>
           <Button
             variant="outlineGreen"
@@ -369,7 +374,7 @@ export const PublishStructure = ({ postToEdit }) => {
               : isEditing
                 ? "Atualizar"
                 : "Publicar"}
-            <IconPublish />
+            <IconPublish aria-hidden="true" />
           </Button>
         </div>
       </form>

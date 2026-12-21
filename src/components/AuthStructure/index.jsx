@@ -57,7 +57,7 @@ export const AuthStructure = ({
                 aria-busy={isSubmitting}
               >
                 {isSubmitting ? "Entrando..." : "Login"}
-                <IconArrowFoward />
+                <IconArrowFoward aria-hidden="true" />
               </Button>
             </FormSection>
           </form>
@@ -69,11 +69,11 @@ export const AuthStructure = ({
               </div>
               <div className={styles.socialButtons}>
                 <Button>
-                  <img src={github} alt="Github" />
+                  <img src={github} alt="" aria-hidden="true" />
                   <Typography variant="span">Github</Typography>
                 </Button>
                 <Button>
-                  <img src={gmail} alt="Gmail" />
+                  <img src={gmail} alt="" aria-hidden="true" />
                   <Typography variant="span">Gmail</Typography>
                 </Button>
               </div>

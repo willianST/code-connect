@@ -5,7 +5,7 @@ export const FieldError = ({ message }) => {
   if (!message) return null;
 
   return (
-    <Typography variant="span" className={styles.errorText}>
+    <Typography variant="span" className={styles.errorText} aria-live="polite">
       {message}
     </Typography>
   );

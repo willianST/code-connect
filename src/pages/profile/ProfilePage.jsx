@@ -39,7 +39,7 @@ export const ProfilePage = () => {
   if (!loading && posts.length === 0) {
     return (
       <EmptyState
-        message="Nenhum post encontrado."
+        message="Você ainda não publicou nenhum post."
         actionLabel="Publicar primeiro post"
         actionTo="/publish"
       />

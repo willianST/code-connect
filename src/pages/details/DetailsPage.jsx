@@ -102,7 +102,7 @@ function CommentList({
                     aria-expanded={menuOpen === comment.id}
                     onClick={() => handleToggleMenu(comment.id)}
                   >
-                    <IconEllipsisMenu />
+                    <IconEllipsisMenu aria-hidden="true" />
                   </Button>
 
                   {menuOpen === comment.id && (
@@ -110,12 +110,14 @@ function CommentList({
                       <Button
                         type="button"
                         onClick={() => handleStartEdit(comment)}
+                        aria-label="Editar comentário"
                       >
                         <Typography variant="span">Editar</Typography>
                       </Button>
                       <Button
                         type="button"
                         onClick={() => handleDelete(comment.id)}
+                        aria-label="Excluir comentário"
                       >
                         <Typography variant="span">Excluir</Typography>
                       </Button>
@@ -137,7 +139,7 @@ function CommentList({
                   }}
                   rows={3}
                   disabled={isSaving}
-                  aria-label="Editar comentário"
+                  aria-label="Texto do comentário em edição"
                   className={styles.commentText}
                 />
                 <div className={styles.editButtonContainer}>
@@ -146,6 +148,7 @@ function CommentList({
                     onClick={handleCancelEdit}
                     disabled={isSaving}
                     className={styles.editButton}
+                    aria-label="Cancelar edição do comentário"
                   >
                     <Typography>Cancelar</Typography>
                   </Button>
@@ -154,6 +157,7 @@ function CommentList({
                     onClick={() => handleSaveEdit(comment.id)}
                     disabled={isSaving || !commentEditText.trim()}
                     className={styles.editButton}
+                    aria-busy={isSaving}
                   >
                     <Typography>
                       {isSaving ? "Salvando..." : "Salvar"}

@@ -94,12 +94,17 @@ export const Card = ({
               className={styles.actionBtn}
               onClick={handleLike}
               disabled={isLiking}
+              aria-label={`Curtir post (${likes} curtidas)`}
             >
-              <IconCode />
+              <IconCode aria-hidden="true" />
               <span>{likes}</span>
             </button>
-            <button type="button" className={styles.actionBtn}>
-              <IconComment />
+            <button
+              type="button"
+              className={styles.actionBtn}
+              aria-label={`Comentar post (${post.comments?.length ?? 0} comentários)`}
+            >
+              <IconComment aria-hidden="true" />
               <span>{post.comments?.length}</span>
             </button>
           </div>
@@ -112,7 +117,7 @@ export const Card = ({
                 aria-expanded={menuOpen}
                 onClick={() => setMenuOpen((prev) => !prev)}
               >
-                <IconEllipsisMenu />
+                <IconEllipsisMenu aria-hidden="true" />
               </Button>
 
               {menuOpen && (
