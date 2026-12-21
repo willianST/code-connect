@@ -8,6 +8,7 @@ import { FeedPage } from "../pages/feed/FeedPage";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { useAuth } from "../hooks/useAuth";
 import { DetailsPage } from "../pages/details/DetailsPage";
+import { NotFound } from "../pages/not-found/NotFound";
 
 export const AppRouter = () => {
   const { isAuthenticated } = useAuth();
@@ -30,6 +31,7 @@ export const AppRouter = () => {
         <Route path="/" element={<FeedPage />} />
 
         <Route path="/about" element={<AboutPage />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );
