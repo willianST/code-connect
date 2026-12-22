@@ -53,13 +53,13 @@
 }
 
 .outlineRed {
-  color: red;
-  border-color: red;
+  color: var(--red-warning);
+  border-color: var(--red-warning);
 }
 
 .outlineRed:hover {
   color: var(--graphite);
-  background-color: red;
+  background-color: var(--red-warning);
 }
 
 .remove {
@@ -74,5 +74,5 @@
 }
 
 .remove:hover {
-  color: red;
+  color: var(--red-warning);
 }

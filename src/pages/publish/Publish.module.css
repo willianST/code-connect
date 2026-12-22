@@ -87,6 +87,22 @@
   border-color: var(--highlight-green);
 }
 
+textarea {
+  scrollbar-width: thin;
+  scrollbar-color: var(--offwhite) transparent;
+}
+
+textarea:hover,
+textarea:focus {
+  scrollbar-color: var(--offwhite) var(--medium-gray);
+}
+
+textarea.inputError,
+input.inputError,
+.imageContainer.inputError {
+  border: 2px solid var(--red-warning);
+}
+
 .buttonGroup {
   display: flex;
   align-items: center;

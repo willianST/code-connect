@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-
-const BASE_URL = "http://localhost:3000";
+import { useCallback, useEffect, useState } from "react";
+import { useAuth } from "./useAuth";
+import { API_BASE_URL } from "../config/api";
 
 function getToken() {
   return (
@@ -11,17 +11,30 @@ function getToken() {
 
 export const usePosts = (userId = null) => {
   const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const { logout } = useAuth();
 
   useEffect(() => {
+    let active = true;
+
     async function fetchPosts() {
       try {
-        const response = await fetch(`${BASE_URL}/blog-posts`, {
-          headers: {
-            Authorization: `Bearer ${getToken()}`,
-          },
+        const token = getToken();
+        const response = await fetch(`${API_BASE_URL}/blog-posts`, {
+          headers: token
+            ? {
+                Authorization: `Bearer ${token}`,
+              }
+            : {},
         });
 
+        if (response.status === 401) {
+          logout("Sua sessão expirou. Faça login novamente.");
+          return false;
+        }
         const data = await response.json();
+        if (!active) return;
+
         if (userId) {
           const userPosts = data.filter((post) => post.author?.id === userId);
           setPosts(userPosts);
@@ -30,20 +43,36 @@ export const usePosts = (userId = null) => {
         }
       } catch (error) {
         console.error("Erro ao buscar posts:", error);
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
       }
     }
     fetchPosts();
-  }, [userId]);
+
+    return () => {
+      active = false;
+    };
+  }, [userId, logout]);
 
   async function createPost(postData) {
     try {
-      const response = await fetch(`${BASE_URL}/blog-posts`, {
+      const token = getToken();
+      const response = await fetch(`${API_BASE_URL}/blog-posts`, {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${getToken()}`,
-        },
+        headers: token
+          ? {
+              Authorization: `Bearer ${token}`,
+            }
+          : {},
         body: postData,
       });
+
+      if (response.status === 401) {
+        logout("Sua sessão expirou. Faça login novamente.");
+        return false;
+      }
 
       if (!response.ok) throw new Error("Erro ao criar post");
 
@@ -58,14 +87,21 @@ export const usePosts = (userId = null) => {
 
   async function updatePost(postId, updateData) {
     try {
-      const response = await fetch(`${BASE_URL}/blog-posts/${postId}`, {
+      const token = getToken();
+      const headers = {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      };
+      const response = await fetch(`${API_BASE_URL}/blog-posts/${postId}`, {
         method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${getToken()}`,
-        },
+        headers: headers,
         body: JSON.stringify(updateData),
       });
+
+      if (response.status === 401) {
+        logout("Sua sessão expirou. Faça login novamente.");
+        return false;
+      }
 
       if (!response.ok) throw new Error("Erro ao atualizar post");
 
@@ -82,12 +118,20 @@ export const usePosts = (userId = null) => {
 
   async function deletePost(postId) {
     try {
-      const response = await fetch(`${BASE_URL}/blog-posts/${postId}`, {
+      const token = getToken();
+      const response = await fetch(`${API_BASE_URL}/blog-posts/${postId}`, {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${getToken()}`,
-        },
+        headers: token
+          ? {
+              Authorization: `Bearer ${token}`,
+            }
+          : {},
       });
+
+      if (response.status === 401) {
+        logout("Sua sessão expirou. Faça login novamente.");
+        return false;
+      }
 
       if (!response.ok) throw new Error("Erro ao apagar post");
 
@@ -99,5 +143,57 @@ export const usePosts = (userId = null) => {
     }
   }
 
-  return { posts, createPost, deletePost, updatePost };
+  async function addLikes(postId) {
+    try {
+      const token = getToken();
+      const response = await fetch(
+        `${API_BASE_URL}/blog-posts/${postId}/like`,
+        {
+          method: "POST",
+          headers: token
+            ? {
+                Authorization: `Bearer ${token}`,
+              }
+            : {},
+        },
+      );
+
+      if (response.status === 401) {
+        logout("Sua sessão expirou. Faça login novamente.");
+        return false;
+      }
+
+      if (!response.ok) {
+        throw new Error(`Erro ao dar like (status ${response.status})`);
+      }
+
+      const updatedPost = await response.json();
+      return updatedPost;
+    } catch (error) {
+      console.error("Erro ao dar like:", error);
+      return null;
+    }
+  }
+
+  const getPost = useCallback(async function getPost(slug) {
+    try {
+      const response = await fetch(`${API_BASE_URL}/blog-posts/slug/${slug}`);
+
+      if (!response.ok) throw new Error("Erro ao entrar no post");
+      return await response.json();
+    } catch (error) {
+      console.error("Erro ao entrar:", error);
+      return null;
+    }
+  }, []);
+
+  return {
+    posts,
+    loading,
+    createPost,
+    deletePost,
+    updatePost,
+    addLikes,
+    getPost,
+  };
 };

@@ -1,7 +1,5 @@
 import styles from "./AuthStructure.module.css";
 import logo from "../../assets/logo.png";
-import github from "../../assets/github.png";
-import gmail from "../../assets/gmail.png";
 import { Button } from "../Button";
 import { FormSection } from "../FormSection";
 import { Hero } from "../Hero";
@@ -17,6 +15,9 @@ export const AuthStructure = ({
   title,
   subTitle,
   onSubmit,
+  isSubmitting,
+  submitLabel,
+  submittingLabel,
   children,
   legend,
   footerPromptText,
@@ -46,33 +47,22 @@ export const AuthStructure = ({
             <Typography variant="h3">{subTitle}</Typography>
           </div>
 
-          <form onSubmit={onSubmit}>
+          <form onSubmit={onSubmit} noValidate>
             <FormSection className={styles.fieldset} legend={legend}>
               {children}
-              <Button variant="glowGreen" type="submit">
-                Login
-                <IconArrowFoward />
+              <Button
+                variant="glowGreen"
+                type="submit"
+                disabled={isSubmitting}
+                aria-busy={isSubmitting}
+              >
+                {isSubmitting ? submittingLabel : submitLabel}
+                <IconArrowFoward aria-hidden="true" />
               </Button>
             </FormSection>
           </form>
 
           <footer>
-            <div className={styles.socialLogin}>
-              <div className={styles.divider}>
-                <Typography variant="h5">ou entre com outras contas</Typography>
-              </div>
-              <div className={styles.socialButtons}>
-                <Button>
-                  <img src={github} alt="Github" />
-                  <Typography variant="span">Github</Typography>
-                </Button>
-                <Button>
-                  <img src={gmail} alt="Gmail" />
-                  <Typography variant="span">Gmail</Typography>
-                </Button>
-              </div>
-            </div>
-
             <div className={styles.registerPrompt}>
               <Typography variant="h5">{footerPromptText}</Typography>
               <RouterNavLink to={footerLinkNav}>

@@ -1,7 +1,12 @@
 import { Navigate, Outlet, useLocation } from "react-router";
+import { useAuth } from "../hooks/useAuth";
 
 export const ProtectedRoute = ({ isAuthenticated }) => {
   const location = useLocation();
+  const { authMessage } = useAuth();
+
+  const message =
+    authMessage || "Você precisa estar logado para acessar esta página";
 
   if (!isAuthenticated) {
     return (
@@ -10,7 +15,7 @@ export const ProtectedRoute = ({ isAuthenticated }) => {
         replace
         state={{
           from: location.pathname,
-          message: "Você precisa estar logado para acessar esta página",
+          message,
         }}
       />
     );

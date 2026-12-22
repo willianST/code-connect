@@ -1,7 +1,6 @@
 .cardContainer {
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
 
 .header {
@@ -13,6 +12,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  max-height: 260px;
 }
 
 .figure img {
@@ -29,6 +29,14 @@
   flex-direction: column;
   flex: 1;
   gap: 8px;
+}
+
+.descriptionClamped {
+  display: -webkit-box;
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .cardFooter {
@@ -101,4 +109,11 @@
   height: 32px;
   border-radius: 50%;
   object-fit: cover;
+}
+
+/* TABLET */
+@media (min-width: 648px) {
+  .figure {
+    max-height: 350px;
+  }
 }

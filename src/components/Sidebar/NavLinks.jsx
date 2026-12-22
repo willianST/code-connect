@@ -4,7 +4,7 @@ import { IconFeed } from "../Icons/IconFeed";
 import { IconInfo } from "../Icons/IconInfo";
 import { IconLogin } from "../Icons/IconLogin";
 import { NavLink as RouterNavLink, useNavigate } from "react-router";
-import { useAuth } from "../../hooks/userAuth";
+import { useAuth } from "../../hooks/useAuth";
 
 export const NavLinks = () => {
   const { user, logout } = useAuth();
@@ -16,23 +16,23 @@ export const NavLinks = () => {
   };
 
   return (
-    <nav className={styles.navContainer}>
+    <nav className={styles.navContainer} aria-label="Navegação principal">
       <ul className={styles.navList}>
         <li>
           <RouterNavLink to="/" className={styles.navItem}>
-            <IconFeed />
+            <IconFeed aria-hidden="true" />
             <span>Feed</span>
           </RouterNavLink>
         </li>
         <li>
           <RouterNavLink to="/profile" className={styles.navItem}>
-            <IconAccount />
+            <IconAccount aria-hidden="true" />
             <span>Perfil</span>
           </RouterNavLink>
         </li>
         <li>
           <RouterNavLink to="/about" className={styles.navItem}>
-            <IconInfo />
+            <IconInfo aria-hidden="true" />
             <span>Sobre nós</span>
           </RouterNavLink>
         </li>
@@ -43,12 +43,12 @@ export const NavLinks = () => {
               className={styles.navItem}
               onClick={handleLogout}
             >
-              <IconLogin />
+              <IconLogin aria-hidden="true" />
               <span>Sair</span>
             </button>
           ) : (
             <RouterNavLink to="/auth/login" className={styles.navItem}>
-              <IconLogin />
+              <IconLogin aria-hidden="true" />
               <span>Login</span>
             </RouterNavLink>
           )}
