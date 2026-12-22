@@ -187,6 +187,7 @@ export const DetailsStructure = ({ slug }) => {
   const { getPost } = usePosts();
   const [post, setPost] = useState(null);
   const [loadedSlug, setLoadingSlug] = useState(null);
+  const { hash } = useLocation();
 
   const { isAuthenticated, user } = useAuth();
 
@@ -259,6 +260,14 @@ export const DetailsStructure = ({ slug }) => {
     };
   }, [getPost, slug]);
 
+  useEffect(() => {
+    if (hash === "#comments" && !isLoading) {
+      const commentsSection = document.getElementById("comments");
+      commentsSection?.scrollIntoView({ behavior: "smooth" });
+      commentsSection?.focus({ preventScroll: true });
+    }
+  }, [hash, isLoading]);
+
   if (isLoading) return <LoadingState>Carregando post...</LoadingState>;
   if (!post) return <LoadingState>Post não encontrado.</LoadingState>;
   return (
@@ -270,7 +279,7 @@ export const DetailsStructure = ({ slug }) => {
           <Markdown>{post.markdown}</Markdown>
         </div>
 
-        <div className={styles.commentContainer}>
+        <section id="comments" className={styles.commentContainer}>
           <Typography variant="h3" className={styles.text}>
             Comentários
           </Typography>
@@ -312,7 +321,7 @@ export const DetailsStructure = ({ slug }) => {
               currentUserId={user?.id}
             />
           )}
-        </div>
+        </section>
       </div>
     </PageContainer>
   );

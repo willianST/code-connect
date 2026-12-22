@@ -87,6 +87,8 @@ export const RegisterPage = () => {
       subTitle="Olá! Preencha seus dados."
       onSubmit={handleSubmit}
       isSubmitting={isSubmitting}
+      submitLabel="Criar conta"
+      submittingLabel="Criando conta..."
       legend="Informações para criar conta"
       footerPromptText="Já tem conta?"
       footerLinkNav="/auth/login"

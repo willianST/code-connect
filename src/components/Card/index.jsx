@@ -1,6 +1,5 @@
 import styles from "./Card.module.css";
 import { Typography } from "../Typography";
-import { IconCode } from "../Icons/IconCode";
 import { IconComment } from "../Icons/IconComment";
 import { useState } from "react";
 import { Button } from "../Button";
@@ -8,6 +7,7 @@ import { IconEllipsisMenu } from "../Icons/IconEllipsisMenu";
 import { Link, useLocation, useNavigate } from "react-router";
 import { usePosts } from "../../hooks/usePosts";
 import { useAuth } from "../../hooks/useAuth";
+import { IconThumbsUp } from "../Icons/IconThumbsUp";
 
 export const Card = ({
   post,
@@ -96,17 +96,18 @@ export const Card = ({
               disabled={isLiking}
               aria-label={`Curtir post (${likes} curtidas)`}
             >
-              <IconCode aria-hidden="true" />
+              <IconThumbsUp aria-hidden="true" />
               <span>{likes}</span>
             </button>
-            <button
-              type="button"
+            <Link
+              to={`/details/${post.slug}#comments`}
+              tabIndex={0}
               className={styles.actionBtn}
               aria-label={`Comentar post (${post.comments?.length ?? 0} comentários)`}
             >
               <IconComment aria-hidden="true" />
               <span>{post.comments?.length}</span>
-            </button>
+            </Link>
           </div>
 
           {hasActions ? (

@@ -1,5 +1,4 @@
 import styles from "./ProfileHeader.module.css";
-import { Button } from "../Button";
 import { Typography } from "../Typography";
 
 export const ProfileHeader = ({ user }) => {
@@ -21,7 +20,6 @@ export const ProfileHeader = ({ user }) => {
           <Typography variant="h3" className={styles.followName}>
             {user.username}
           </Typography>
-          <Button variant="outlineSubtle">Seguir</Button>
         </div>
         <div className={styles.userBibliography}>
           <Typography variant="h2" className={styles.userName}>

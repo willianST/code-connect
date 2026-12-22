@@ -55,52 +55,6 @@
   margin-top: 20px;
 }
 
-.socialLogin {
-  margin-top: 23px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.divider {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  color: var(--offwhite);
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  flex: 1;
-  border-bottom: 2px solid var(--offwhite);
-}
-
-.divider h5 {
-  padding: 0 16px;
-}
-
-.socialButtons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-}
-
-.socialButtons button {
-  display: flex;
-  flex-direction: column;
-  justify-content: end;
-  gap: 4px;
-  border: none;
-  color: var(--offwhite);
-  width: 80px;
-  height: 65px;
-  padding: 0;
-}
-
 .registerPrompt {
   display: flex;
   flex-direction: column;

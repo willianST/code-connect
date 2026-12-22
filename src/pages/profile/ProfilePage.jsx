@@ -50,17 +50,7 @@ export const ProfilePage = () => {
   return (
     <PageContainer>
       <ProfileHeader user={user} />
-      <hr />
-      <section>
-        <nav className={styles.tabs}>
-          <button className={`${styles.tab} ${styles.active}`}>
-            Meus projetos
-          </button>
-          <button className={styles.tab}>Aprovados</button>
-          <button className={styles.tab}>Compartilhados</button>
-        </nav>
-      </section>
-
+      <hr className={styles.divider} />
       {posts.length === 0 ? (
         <EmptyState
           message="Você ainda não publicou nenhum post."
