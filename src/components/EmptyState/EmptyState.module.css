@@ -1,0 +1,10 @@
+.message {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.actionLink {
+  color: var(--highlight-green);
+  display: flex;
+  justify-content: center;
+}
